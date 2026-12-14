@@ -1,10 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Site</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umamusume Team Trials Planner</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--mute:#5d6b7a;--line:#d5dce3;--ok:#1f7a4d;--okbg:#e0f2e8;--low:#a4361f;--lowbg:#fbe5df;--accent:#2563a8}
+@media(prefers-color-scheme:dark){:root{--bg:#14191f;--card:#1d242c;--ink:#e6ebf0;--mute:#97a4b2;--line:#34404c;--ok:#7bd3a0;--okbg:#1d3a2b;--low:#f0a08c;--lowbg:#45241d;--accent:#7fb2ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 8px}
+h1{font-size:1.6rem;margin:0 0 4px}
+p.sub{margin:0 0 20px;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:1.05rem;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input{flex:1 1 260px;min-width:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border-radius:999px;padding:2px 10px;font-size:.9rem}
+.ok{background:var(--okbg);color:var(--ok)}
+.low{background:var(--lowbg);color:var(--low)}
+.meta{margin-top:8px;font-size:.9rem;color:var(--mute)}
+a{color:var(--accent)}
+#msg{color:var(--low)}
+footer{max-width:720px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);font-size:.85rem}
+</style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
+<main>
+  <h1>Team Trials Planner</h1>
+  <p class="sub">Pick a trainee for each distance and a running style. Green means the aptitude is A or better.</p>
+  <p id="msg"></p>
+  <div id="slots"></div>
+  <div class="row"><button id="clear">Clear team</button></div>
+  <p class="meta">Your team is stored in the page address. Copy the link to share it.</p>
+  <datalist id="cards"></datalist>
+</main>
+<footer>
+  Character data from <a href="https://gametora.com/umamusume">GameTora</a>, used with the creator's permission.
+  Umamusume: Pretty Derby is &copy; Cygames, Inc. This is an unofficial fan project.
+</footer>
+<script>
+// Aptitude order in the data: turf, dirt, sprint, mile, medium, long, front, pace, late, end
+const GR = 'GFEDCBAS';
+const CATS = [['Sprint', 2, 0], ['Mile', 3, 0], ['Medium', 4, 0], ['Long', 5, 0], ['Dirt', null, 1]]; // name, distance index, track index
+const STYLES = ['Front Runner', 'Pace Chaser', 'Late Surger', 'End Closer'];
+const today = new Date().toISOString().slice(0, 10);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const label = (c) => `${c.name} ${c.title} (${c.id})`;
+const bestStyle = (c) => { const a = c.apt.slice(6); return a.indexOf(a.reduce((m, v) => (GR.indexOf(v) > GR.indexOf(m) ? v : m))); };
+
+let byId = new Map(), byLabel = new Map();
+let slots = CATS.map(() => ({}));
+
+function save() {
+  location.hash = slots.map((s) => (s.card ? `${s.card.id}.${s.style}` : '-')).join('_');
+}
+function load() {
+  const parts = location.hash.slice(1).split('_');
+  slots = CATS.map((_, i) => {
+    const [id, style] = (parts[i] || '-').split('.');
+    const card = byId.get(+id);
+    return card ? { card, style: +style || 0 } : {};
+  });
+}
+
+function render() {
+  const wrap = document.getElementById('slots');
+  wrap.innerHTML = '';
+  CATS.forEach(([name, dist, track], i) => {
+    const { card: c, style } = slots[i];
+    let chips = '', meta = '';
+    if (c) {
+      const grades = [[track ? 'Dirt track' : 'Turf track', c.apt[track]]];
+      if (dist !== null) grades.push([name + ' distance', c.apt[dist]]);
+      grades.push([STYLES[style], c.apt[6 + style]]);
+      chips = grades.map(([k, v]) => `<span class="chip ${GR.indexOf(v) >= 6 ? 'ok' : 'low'}">${k}: ${v}</span>`).join('');
+      meta = `<a href="https://gametora.com/umamusume/characters/${esc(c.slug)}">View on GameTora</a>`;
+    }
+    const sec = document.createElement('section');
+    sec.innerHTML = `<h2>${name}</h2>
+      <div class="row">
+        <input list="cards" aria-label="${name} trainee" placeholder="Search for a trainee" value="${c ? esc(label(c)) : ''}">
+        <select aria-label="${name} running style" ${c ? '' : 'disabled'}>
+          ${STYLES.map((s, k) => `<option value="${k}" ${k === style ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="chips">${chips}</div><div class="meta">${meta}</div>`;
+    const [input, select] = sec.querySelectorAll('input,select');
+    input.addEventListener('change', () => {
+      const card = byLabel.get(input.value);
+      slots[i] = card ? { card, style: bestStyle(card) } : {};
+      save(); render();
+    });
+    select.addEventListener('change', () => { slots[i].style = +select.value; save(); render(); });
+    wrap.appendChild(sec);
+  });
+}
+
+document.getElementById('clear').addEventListener('click', () => { slots = CATS.map(() => ({})); save(); render(); });
+window.addEventListener('hashchange', () => { load(); render(); });
+
+fetch('data/characters.json')
+  .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+  .then((d) => {
+    const cards = d.cards.filter((c) => c.release <= today); // Global releases only
+    byId = new Map(cards.map((c) => [c.id, c]));
+    byLabel = new Map(cards.map((c) => [label(c), c]));
+    document.getElementById('cards').innerHTML = cards.map((c) => `<option value="${esc(label(c))}">`).join('');
+    load(); render();
+  })
+  .catch(() => { document.getElementById('msg').textContent = 'Character data is missing. Run the "Update character data" workflow on GitHub, then pull the new file.'; });
+</script>
 </body>
 </html>
