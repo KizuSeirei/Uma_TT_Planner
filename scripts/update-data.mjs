@@ -4,7 +4,7 @@ import { writeFile, mkdir } from 'node:fs/promises';
 
 const BASE = 'https://gametora.com';
 // Put your repository address here so GameTora can see who is fetching.
-const HEADERS = { 'User-Agent': 'uma-team-trials-planner (https://github.com/YOUR-USER/YOUR-REPO)' };
+const HEADERS = { 'User-Agent': 'uma-team-trials-planner (https://github.com/KizuSeirei/Uma_TT_Planner)' };
 const PATTERN = /\/data\/umamusume\/character-cards\.[0-9a-f]+\.json/;
 
 async function get(url) {
