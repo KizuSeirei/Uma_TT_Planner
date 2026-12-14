@@ -8,36 +8,60 @@
 :root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--mute:#5d6b7a;--line:#d5dce3;--ok:#1f7a4d;--okbg:#e0f2e8;--low:#a4361f;--lowbg:#fbe5df;--accent:#2563a8}
 @media(prefers-color-scheme:dark){:root{--bg:#14191f;--card:#1d242c;--ink:#e6ebf0;--mute:#97a4b2;--line:#34404c;--ok:#7bd3a0;--okbg:#1d3a2b;--low:#f0a08c;--lowbg:#45241d;--accent:#7fb2ea}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 16px 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 8px}
 h1{font-size:1.6rem;margin:0 0 4px}
-p.sub{margin:0 0 20px;color:var(--mute)}
-section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
-h2{font-size:1.05rem;margin:0 0 8px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
-input{flex:1 1 260px;min-width:0}
+h2{font-size:1.05rem;margin:0}
+.sub,.meta,.mute{color:var(--mute)}
+.sub{margin:0 0 16px}
+.meta{font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+section,aside{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+aside{position:sticky;top:12px}
+@media(max-width:820px){aside{position:static}}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{border-radius:999px;padding:2px 10px;font-size:.9rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tools input{flex:1 1 140px;min-width:0}
+#list{display:grid;gap:6px;max-height:70vh;overflow:auto}
+.card{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:6px 8px}
+.card.sel{outline:2px solid var(--accent)}
+.apt{font-size:.8rem;color:var(--mute)}
+.pic{width:44px;height:44px;border-radius:6px;object-fit:cover;flex:none}
+.slot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.slot.filled{border-style:solid}
+.slot.over{outline:2px solid var(--accent)}
+.drop{flex:1;border:none;background:none;color:var(--mute);text-align:left;padding:10px 4px}
+.info{flex:1 1 200px;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{border-radius:999px;padding:1px 9px;font-size:.85rem}
 .ok{background:var(--okbg);color:var(--ok)}
 .low{background:var(--lowbg);color:var(--low)}
-.meta{margin-top:8px;font-size:.9rem;color:var(--mute)}
+#msg{min-height:1.4em;color:var(--low);margin:0 0 8px}
 a{color:var(--accent)}
-#msg{color:var(--low)}
-footer{max-width:720px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);font-size:.85rem}
+footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);font-size:.85rem}
 </style>
 </head>
 <body>
 <main>
   <h1>Team Trials Planner</h1>
-  <p class="sub">Pick a trainee for each distance and a running style. Green means the aptitude is A or better.</p>
-  <p id="msg"></p>
-  <div id="slots"></div>
-  <div class="row"><button id="clear">Clear team</button></div>
+  <p class="sub">Drag a trainee into a slot, or tap one and then tap a slot. Green means the aptitude is A or better.</p>
+  <p id="msg" role="status"></p>
+  <div class="layout">
+    <div id="teams"></div>
+    <aside>
+      <h2>Trainees <span id="count" class="meta"></span></h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search by name or title" aria-label="Search trainees">
+        <select id="fit" aria-label="Filter trainees"></select>
+      </div>
+      <div id="list"></div>
+    </aside>
+  </div>
+  <p><button id="clear">Clear team</button></p>
   <p class="meta">Your team is stored in the page address. Copy the link to share it.</p>
-  <datalist id="cards"></datalist>
 </main>
 <footer>
   Character data from <a href="https://gametora.com/umamusume">GameTora</a>, used with the creator's permission.
@@ -45,75 +69,127 @@ footer{max-width:720px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);fon
 </footer>
 <script>
 // Aptitude order in the data: turf, dirt, sprint, mile, medium, long, front, pace, late, end
-const GR = 'GFEDCBAS';
+const GR = 'GFEDCBAS', PER = 3;
 const CATS = [['Sprint', 2, 0], ['Mile', 3, 0], ['Medium', 4, 0], ['Long', 5, 0], ['Dirt', null, 1]]; // name, distance index, track index
 const STYLES = ['Front Runner', 'Pace Chaser', 'Late Surger', 'End Closer'];
 const today = new Date().toISOString().slice(0, 10);
+const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const label = (c) => `${c.name} ${c.title} (${c.id})`;
-const bestStyle = (c) => { const a = c.apt.slice(6); return a.indexOf(a.reduce((m, v) => (GR.indexOf(v) > GR.indexOf(m) ? v : m))); };
+const say = (t) => { $('msg').textContent = t; };
 
-let byId = new Map(), byLabel = new Map();
-let slots = CATS.map(() => ({}));
+// Portraits: return an image address for a card, or '' for none. Filled in once a source is agreed.
+const portrait = (c) => '';
+const img = (c) => { const u = portrait(c); return u ? `<img class="pic" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''; };
 
-function save() {
-  location.hash = slots.map((s) => (s.card ? `${s.card.id}.${s.style}` : '-')).join('_');
+let cards = [], byId = new Map();
+let slots = Array(CATS.length * PER).fill(null); // each: { card, style }
+let selected = null, query = '', fit = 'all';
+
+const best = (c) => { const a = c.apt.slice(6); return a.indexOf(a.reduce((m, v) => (GR.indexOf(v) > GR.indexOf(m) ? v : m))); };
+const good = (v) => GR.indexOf(v) >= 6;
+const fits = (c, [, d, t]) => good(c.apt[t]) && (d === null || good(c.apt[d]));
+const chip = ([k, v]) => `<span class="chip ${good(v) ? 'ok' : 'low'}">${k}: ${v}</span>`;
+
+function commit() {
+  history.replaceState(null, '', '#' + slots.map((s) => (s ? `${s.card.id}.${s.style}` : '-')).join('_'));
+  render();
 }
 function load() {
   const parts = location.hash.slice(1).split('_');
-  slots = CATS.map((_, i) => {
+  slots = slots.map((_, i) => {
     const [id, style] = (parts[i] || '-').split('.');
     const card = byId.get(+id);
-    return card ? { card, style: +style || 0 } : {};
+    return card ? { card, style: +style || 0 } : null;
   });
 }
 
-function render() {
-  const wrap = document.getElementById('slots');
-  wrap.innerHTML = '';
-  CATS.forEach(([name, dist, track], i) => {
-    const { card: c, style } = slots[i];
-    let chips = '', meta = '';
-    if (c) {
-      const grades = [[track ? 'Dirt track' : 'Turf track', c.apt[track]]];
-      if (dist !== null) grades.push([name + ' distance', c.apt[dist]]);
-      grades.push([STYLES[style], c.apt[6 + style]]);
-      chips = grades.map(([k, v]) => `<span class="chip ${GR.indexOf(v) >= 6 ? 'ok' : 'low'}">${k}: ${v}</span>`).join('');
-      meta = `<a href="https://gametora.com/umamusume/characters/${esc(c.slug)}">View on GameTora</a>`;
-    }
+// A character can only be on the team once, whatever the outfit.
+function place(i, card) {
+  if (!card) return;
+  if (slots.some((s, j) => s && j !== i && s.card.char === card.char)) { say(`${card.name} is already on your team.`); return; }
+  const same = slots[i] && slots[i].card.id === card.id;
+  slots[i] = { card, style: same ? slots[i].style : best(card) };
+  selected = null; say(''); commit();
+}
+function swap(a, b) { if (a === b) return; [slots[a], slots[b]] = [slots[b], slots[a]]; commit(); }
+
+function slotEl(i, [name, dist, track]) {
+  const s = slots[i], div = document.createElement('div');
+  div.className = 'slot' + (s ? ' filled' : '');
+  if (!s) {
+    div.innerHTML = '<button class="drop" type="button">Drop or tap to place a trainee</button>';
+  } else {
+    const c = s.card, g = [[track ? 'Dirt track' : 'Turf track', c.apt[track]]];
+    if (dist !== null) g.push([name + ' distance', c.apt[dist]]);
+    g.push([STYLES[s.style], c.apt[6 + s.style]]);
+    div.draggable = true;
+    div.innerHTML = `${img(c)}<div class="info"><b>${esc(c.name)}</b> <span class="mute">${esc(c.title)}</span>
+      <div class="chips">${g.map(chip).join('')}</div></div>
+      <select aria-label="Running style for ${esc(c.name)}">${STYLES.map((n, k) => `<option value="${k}" ${k === s.style ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button>`;
+    div.querySelector('select').onchange = (e) => { slots[i].style = +e.target.value; commit(); };
+    div.querySelector('.x').onclick = (e) => { e.stopPropagation(); slots[i] = null; commit(); };
+  }
+  div.addEventListener('click', (e) => {
+    if (e.target.closest('select,.x')) return;
+    if (selected) place(i, byId.get(selected)); else if (!s) say('Pick a trainee from the list first, then tap a slot.');
+  });
+  div.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', 's' + i));
+  div.addEventListener('dragover', (e) => { e.preventDefault(); div.classList.add('over'); });
+  div.addEventListener('dragleave', () => div.classList.remove('over'));
+  div.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const d = e.dataTransfer.getData('text/plain');
+    if (d[0] === 'c') place(i, byId.get(+d.slice(1))); else if (d[0] === 's') swap(+d.slice(1), i);
+  });
+  return div;
+}
+
+function renderTeams() {
+  const el = $('teams'); el.innerHTML = '';
+  CATS.forEach((cat, g) => {
     const sec = document.createElement('section');
-    sec.innerHTML = `<h2>${name}</h2>
-      <div class="row">
-        <input list="cards" aria-label="${name} trainee" placeholder="Search for a trainee" value="${c ? esc(label(c)) : ''}">
-        <select aria-label="${name} running style" ${c ? '' : 'disabled'}>
-          ${STYLES.map((s, k) => `<option value="${k}" ${k === style ? 'selected' : ''}>${s}</option>`).join('')}
-        </select>
-      </div>
-      <div class="chips">${chips}</div><div class="meta">${meta}</div>`;
-    const [input, select] = sec.querySelectorAll('input,select');
-    input.addEventListener('change', () => {
-      const card = byLabel.get(input.value);
-      slots[i] = card ? { card, style: bestStyle(card) } : {};
-      save(); render();
-    });
-    select.addEventListener('change', () => { slots[i].style = +select.value; save(); render(); });
-    wrap.appendChild(sec);
+    sec.innerHTML = `<h2>${cat[0]}</h2>`;
+    for (let k = 0; k < PER; k++) sec.appendChild(slotEl(g * PER + k, cat));
+    el.appendChild(sec);
   });
 }
 
-document.getElementById('clear').addEventListener('click', () => { slots = CATS.map(() => ({})); save(); render(); });
+function renderList() {
+  const used = new Set(slots.filter(Boolean).map((s) => s.card.char)), q = query.toLowerCase();
+  const items = cards.filter((c) => !used.has(c.char)
+    && (!q || `${c.name} ${c.title}`.toLowerCase().includes(q))
+    && (fit === 'all' || fits(c, CATS[+fit])));
+  $('count').textContent = `(${items.length})`;
+  $('list').innerHTML = items.map((c) => `<button type="button" class="card${selected === c.id ? ' sel' : ''}" draggable="true" data-id="${c.id}">${img(c)}
+    <span><b>${esc(c.name)}</b> <span class="mute">${esc(c.title)}</span><br>
+    <span class="apt">Sprint ${c.apt[2]} · Mile ${c.apt[3]} · Medium ${c.apt[4]} · Long ${c.apt[5]} · Dirt ${c.apt[1]}</span></span></button>`).join('')
+    || '<p class="meta">No trainees match.</p>';
+}
+function render() { renderTeams(); renderList(); }
+
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('.card'); if (!b) return;
+  selected = selected === +b.dataset.id ? null : +b.dataset.id;
+  say(selected ? 'Now tap a slot to place them.' : ''); renderList();
+});
+$('list').addEventListener('dragstart', (e) => {
+  const b = e.target.closest('.card'); if (b) e.dataTransfer.setData('text/plain', 'c' + b.dataset.id);
+});
+$('q').addEventListener('input', (e) => { query = e.target.value; renderList(); });
+$('fit').innerHTML = '<option value="all">All trainees</option>' + CATS.map((c, i) => `<option value="${i}">Fits ${c[0]} (A or better)</option>`).join('');
+$('fit').addEventListener('change', (e) => { fit = e.target.value; renderList(); });
+$('clear').addEventListener('click', () => { slots = slots.map(() => null); selected = null; say(''); commit(); });
 window.addEventListener('hashchange', () => { load(); render(); });
 
 fetch('data/characters.json')
   .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
   .then((d) => {
-    const cards = d.cards.filter((c) => c.release <= today); // Global releases only
+    cards = d.cards.filter((c) => c.release <= today); // Global releases only
     byId = new Map(cards.map((c) => [c.id, c]));
-    byLabel = new Map(cards.map((c) => [label(c), c]));
-    document.getElementById('cards').innerHTML = cards.map((c) => `<option value="${esc(label(c))}">`).join('');
     load(); render();
   })
-  .catch(() => { document.getElementById('msg').textContent = 'Character data is missing. Run the "Update character data" workflow on GitHub, then pull the new file.'; });
+  .catch(() => say('Character data is missing. Run the "Update character data" workflow on GitHub, then pull the new file.'));
 </script>
 </body>
 </html>
