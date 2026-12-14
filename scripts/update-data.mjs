@@ -6,6 +6,8 @@ const BASE = 'https://gametora.com';
 // Put your repository address here so GameTora can see who is fetching.
 const HEADERS = { 'User-Agent': 'uma-team-trials-planner (https://github.com/KizuSeirei/Uma_TT_Planner)' };
 const PATTERN = /\/data\/umamusume\/character-cards\.[0-9a-f]+\.json/;
+const MAX_SCRIPTS = 40; // never fetch more script files than this
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url) {
   const res = await fetch(url, { headers: HEADERS });
@@ -18,10 +20,27 @@ async function findDataUrl() {
   const html = await (await get(`${BASE}/umamusume/characters`)).text();
   let m = html.match(PATTERN);
   if (m) return BASE + m[0];
-  for (const [src] of html.matchAll(/\/_next\/static\/[^"']+\.js/g)) {
-    m = (await (await get(BASE + src)).text()).match(PATTERN);
+
+  const seen = [['page HTML', html]];
+  const srcs = [...new Set([...html.matchAll(/\/_next\/static\/[^"']+\.js/g)].map((x) => x[0]))].slice(0, MAX_SCRIPTS);
+  for (const src of srcs) {
+    await sleep(500); // be gentle with the server
+    const js = await (await get(BASE + src)).text();
+    seen.push([src, js]);
+    m = js.match(PATTERN);
     if (m) return BASE + m[0];
   }
+
+  // Not found: print clues showing how the site refers to the file.
+  console.log(`Checked the page and ${srcs.length} script files without a full match.`);
+  let shown = 0;
+  for (const [where, text] of seen) {
+    for (const hit of text.matchAll(/.{0,100}character-cards.{0,150}/g)) {
+      if (shown++ < 10) console.log(`[${where}] ${hit[0]}`);
+    }
+  }
+  console.log('Mentions of character-cards found:', shown);
+  console.log('JSON-like paths in the page:', [...new Set(html.match(/\/[\w\/.-]*\.json/g) || [])].slice(0, 30));
   throw new Error('Could not find the character-cards file address.');
 }
 
