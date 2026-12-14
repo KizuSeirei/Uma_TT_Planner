@@ -1,0 +1,3473 @@
+{
+ "cards": [
+  {
+   "id": 100101,
+   "char": 1001,
+   "name": "Special Week",
+   "title": "[Special Dreamer]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "C",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "C"
+   ],
+   "release": "2025-06-26",
+   "slug": "100101-special-week",
+   "unique": [
+    100011
+   ],
+   "innate": [
+    200512,
+    201352,
+    200732
+   ]
+  },
+  {
+   "id": 100102,
+   "char": 1001,
+   "name": "Special Week",
+   "title": "[Hopp'n♪Happy Heart]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "C",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "C"
+   ],
+   "release": "2025-10-14",
+   "slug": "100102-special-week",
+   "unique": [
+    110011
+   ],
+   "innate": [
+    200462,
+    200592,
+    201132
+   ]
+  },
+  {
+   "id": 100201,
+   "char": 1002,
+   "name": "Silence Suzuka",
+   "title": "[Innocent Silence]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "D",
+    "A",
+    "A",
+    "E",
+    "A",
+    "C",
+    "E",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "100201-silence-suzuka",
+   "unique": [
+    100021
+   ],
+   "innate": [
+    200432,
+    200552,
+    200712
+   ]
+  },
+  {
+   "id": 100301,
+   "char": 1003,
+   "name": "Tokai Teio",
+   "title": "[Peak Joy]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "E",
+    "A",
+    "B",
+    "D",
+    "A",
+    "C",
+    "E"
+   ],
+   "release": "2025-06-26",
+   "slug": "100301-tokai-teio",
+   "unique": [
+    100031
+   ],
+   "innate": [
+    200452,
+    201132,
+    201332
+   ]
+  },
+  {
+   "id": 100302,
+   "char": 1003,
+   "name": "Tokai Teio",
+   "title": "[Beyond the Horizon]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "E",
+    "A",
+    "B",
+    "D",
+    "A",
+    "C",
+    "E"
+   ],
+   "release": "2025-07-16",
+   "slug": "100302-tokai-teio",
+   "unique": [
+    110031
+   ],
+   "innate": [
+    200452,
+    201142,
+    200572
+   ]
+  },
+  {
+   "id": 100401,
+   "char": 1004,
+   "name": "Maruzensky",
+   "title": "[Formula R]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "D",
+    "B",
+    "A",
+    "B",
+    "C",
+    "A",
+    "E",
+    "G",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "100401-maruzensky",
+   "unique": [
+    100041
+   ],
+   "innate": [
+    200362,
+    201052,
+    200532
+   ]
+  },
+  {
+   "id": 100402,
+   "char": 1004,
+   "name": "Maruzensky",
+   "title": "[Hot☆Summer Night]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "D",
+    "B",
+    "A",
+    "B",
+    "C",
+    "A",
+    "E",
+    "G",
+    "G"
+   ],
+   "release": "2025-10-14",
+   "slug": "100402-maruzensky",
+   "unique": [
+    110041
+   ],
+   "innate": [
+    200352,
+    200682,
+    201282
+   ]
+  },
+  {
+   "id": 100501,
+   "char": 1005,
+   "name": "Fuji Kiseki",
+   "title": "[Shooting Star Revue]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "B",
+    "A",
+    "B",
+    "E",
+    "C",
+    "A",
+    "C",
+    "G"
+   ],
+   "release": "2025-10-02",
+   "slug": "100501-fuji-kiseki",
+   "unique": [
+    100051
+   ],
+   "innate": [
+    200771,
+    201072,
+    200572
+   ]
+  },
+  {
+   "id": 100601,
+   "char": 1006,
+   "name": "Oguri Cap",
+   "title": "[Starlight Beat]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "B",
+    "E",
+    "A",
+    "A",
+    "B",
+    "F",
+    "A",
+    "A",
+    "D"
+   ],
+   "release": "2025-06-26",
+   "slug": "100601-oguri-cap",
+   "unique": [
+    100061
+   ],
+   "innate": [
+    200342,
+    201062,
+    201352
+   ]
+  },
+  {
+   "id": 100701,
+   "char": 1007,
+   "name": "Gold Ship",
+   "title": "[Red Strife]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "G",
+    "B",
+    "B",
+    "A"
+   ],
+   "release": "2025-06-26",
+   "slug": "100701-gold-ship",
+   "unique": [
+    10071,
+    100071
+   ],
+   "innate": [
+    201591,
+    201212,
+    201472
+   ]
+  },
+  {
+   "id": 100801,
+   "char": 1008,
+   "name": "Vodka",
+   "title": "[Wild Top Gear]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "A",
+    "A",
+    "F",
+    "C",
+    "B",
+    "A",
+    "F"
+   ],
+   "release": "2025-06-26",
+   "slug": "100801-vodka",
+   "unique": [
+    10081,
+    100081
+   ],
+   "innate": [
+    200382,
+    200702,
+    200602
+   ]
+  },
+  {
+   "id": 100901,
+   "char": 1009,
+   "name": "Daiwa Scarlet",
+   "title": "[Peak Blue]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "A",
+    "A",
+    "B",
+    "A",
+    "A",
+    "E",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "100901-daiwa-scarlet",
+   "unique": [
+    10091,
+    100091
+   ],
+   "innate": [
+    200282,
+    200722,
+    200572
+   ]
+  },
+  {
+   "id": 101001,
+   "char": 1010,
+   "name": "Taiki Shuttle",
+   "title": "[Wild Frontier]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "B",
+    "A",
+    "A",
+    "E",
+    "G",
+    "C",
+    "A",
+    "E",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "101001-taiki-shuttle",
+   "unique": [
+    100101
+   ],
+   "innate": [
+    200362,
+    201052,
+    201532
+   ]
+  },
+  {
+   "id": 101101,
+   "char": 1011,
+   "name": "Grass Wonder",
+   "title": "[Stone-Piercing Blue]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "A",
+    "B",
+    "A",
+    "F",
+    "A",
+    "A",
+    "F"
+   ],
+   "release": "2025-06-26",
+   "slug": "101101-grass-wonder",
+   "unique": [
+    10111,
+    100111
+   ],
+   "innate": [
+    200871,
+    201152,
+    200602
+   ]
+  },
+  {
+   "id": 101102,
+   "char": 1011,
+   "name": "Grass Wonder",
+   "title": "[Saintly Jade Cleric]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "A",
+    "B",
+    "A",
+    "F",
+    "A",
+    "A",
+    "F"
+   ],
+   "release": "2025-09-21",
+   "slug": "101102-grass-wonder",
+   "unique": [
+    110111
+   ],
+   "innate": [
+    200472,
+    200742,
+    201422
+   ]
+  },
+  {
+   "id": 101201,
+   "char": 1012,
+   "name": "Hishi Amazon",
+   "title": "[Azure Amazon]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "D",
+    "A",
+    "A",
+    "B",
+    "G",
+    "B",
+    "C",
+    "A"
+   ],
+   "release": "2025-09-17",
+   "slug": "101201-hishi-amazon",
+   "unique": [
+    100121
+   ],
+   "innate": [
+    200502,
+    200632,
+    200732
+   ]
+  },
+  {
+   "id": 101301,
+   "char": 1013,
+   "name": "Mejiro McQueen",
+   "title": "[Frontline Elegance]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "F",
+    "A",
+    "A",
+    "B",
+    "A",
+    "D",
+    "F"
+   ],
+   "release": "2025-06-26",
+   "slug": "101301-mejiro-mcqueen",
+   "unique": [
+    100131
+   ],
+   "innate": [
+    200172,
+    200562,
+    201192
+   ]
+  },
+  {
+   "id": 101302,
+   "char": 1013,
+   "name": "Mejiro McQueen",
+   "title": "[End of the Skies]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "F",
+    "A",
+    "A",
+    "B",
+    "A",
+    "D",
+    "F"
+   ],
+   "release": "2025-07-16",
+   "slug": "101302-mejiro-mcqueen",
+   "unique": [
+    110131
+   ],
+   "innate": [
+    200362,
+    200562,
+    200742
+   ]
+  },
+  {
+   "id": 101401,
+   "char": 1014,
+   "name": "El Condor Pasa",
+   "title": "[El☆Número 1]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "B",
+    "F",
+    "A",
+    "A",
+    "B",
+    "E",
+    "A",
+    "A",
+    "C"
+   ],
+   "release": "2025-06-26",
+   "slug": "101401-el-condor-pasa",
+   "unique": [
+    10141,
+    100141
+   ],
+   "innate": [
+    200362,
+    201122,
+    201312
+   ]
+  },
+  {
+   "id": 101402,
+   "char": 1014,
+   "name": "El Condor Pasa",
+   "title": "[Kukulkan Warrior]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "B",
+    "F",
+    "A",
+    "A",
+    "B",
+    "E",
+    "A",
+    "A",
+    "C"
+   ],
+   "release": "2025-09-21",
+   "slug": "101402-el-condor-pasa",
+   "unique": [
+    110141
+   ],
+   "innate": [
+    200512,
+    200702,
+    200612
+   ]
+  },
+  {
+   "id": 101501,
+   "char": 1015,
+   "name": "TM Opera O",
+   "title": "[O Sole Suo!]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "E",
+    "A",
+    "A",
+    "C",
+    "A",
+    "A",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "101501-tm-opera-o",
+   "unique": [
+    100151
+   ],
+   "innate": [
+    200582,
+    200722,
+    200142
+   ]
+  },
+  {
+   "id": 101601,
+   "char": 1016,
+   "name": "Narita Brian",
+   "title": "[Maverick]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "B",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "D"
+   ],
+   "release": "2025-08-20",
+   "slug": "101601-narita-brian",
+   "unique": [
+    100161
+   ],
+   "innate": [
+    200362,
+    201102,
+    200572
+   ]
+  },
+  {
+   "id": 101701,
+   "char": 1017,
+   "name": "Symboli Rudolf",
+   "title": "[Emperor's Path]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "A",
+    "B",
+    "A",
+    "A",
+    "C"
+   ],
+   "release": "2025-06-26",
+   "slug": "101701-symboli-rudolf",
+   "unique": [
+    100171
+   ],
+   "innate": [
+    200332,
+    201152,
+    200572
+   ]
+  },
+  {
+   "id": 101801,
+   "char": 1018,
+   "name": "Air Groove",
+   "title": "[Empress Road]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "G",
+    "C",
+    "B",
+    "A",
+    "E",
+    "D",
+    "A",
+    "A",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "101801-air-groove",
+   "unique": [
+    10181,
+    100181
+   ],
+   "innate": [
+    200502,
+    200722,
+    201372
+   ]
+  },
+  {
+   "id": 101802,
+   "char": 1018,
+   "name": "Air Groove",
+   "title": "[Quercus Civilis]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "C",
+    "B",
+    "A",
+    "E",
+    "D",
+    "A",
+    "A",
+    "G"
+   ],
+   "release": "2025-08-28",
+   "slug": "101802-air-groove",
+   "unique": [
+    110181
+   ],
+   "innate": [
+    200342,
+    201072,
+    201322
+   ]
+  },
+  {
+   "id": 101901,
+   "char": 1019,
+   "name": "Agnes Digital",
+   "title": "[Full-Color Fangirling]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "A",
+    "F",
+    "A",
+    "A",
+    "G",
+    "G",
+    "A",
+    "A",
+    "B"
+   ],
+   "release": "2025-11-19",
+   "slug": "101901-agnes-digital",
+   "unique": [
+    100191
+   ],
+   "innate": [
+    201591,
+    201682,
+    201382
+   ]
+  },
+  {
+   "id": 102001,
+   "char": 1020,
+   "name": "Seiun Sky",
+   "title": "[Reeling in the Big One]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "release": "2025-09-07",
+   "slug": "102001-seiun-sky",
+   "unique": [
+    100201
+   ],
+   "innate": [
+    200881,
+    201192,
+    200542
+   ]
+  },
+  {
+   "id": 102301,
+   "char": 1023,
+   "name": "Biwa Hayahide",
+   "title": "[pf. Winning Equation...]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "F",
+    "C",
+    "A",
+    "A",
+    "E",
+    "A",
+    "B",
+    "E"
+   ],
+   "release": "2025-07-10",
+   "slug": "102301-biwa-hayahide",
+   "unique": [
+    100231
+   ],
+   "innate": [
+    200162,
+    200742,
+    200562
+   ]
+  },
+  {
+   "id": 102401,
+   "char": 1024,
+   "name": "Mayano Top Gun",
+   "title": "[Scramble☆Zone]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "E",
+    "D",
+    "D",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B"
+   ],
+   "release": "2025-06-26",
+   "slug": "102401-mayano-top-gun",
+   "unique": [
+    10241,
+    100241
+   ],
+   "innate": [
+    200382,
+    201272,
+    200742
+   ]
+  },
+  {
+   "id": 102402,
+   "char": 1024,
+   "name": "Mayano Top Gun",
+   "title": "[Sunlight Bouquet]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "D",
+    "D",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B"
+   ],
+   "release": "2025-08-28",
+   "slug": "102402-mayano-top-gun",
+   "unique": [
+    110241
+   ],
+   "innate": [
+    200352,
+    201332,
+    201162
+   ]
+  },
+  {
+   "id": 102601,
+   "char": 1026,
+   "name": "Mihono Bourbon",
+   "title": "[MB-19890425]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "C",
+    "B",
+    "A",
+    "B",
+    "A",
+    "E",
+    "G",
+    "G"
+   ],
+   "release": "2025-07-02",
+   "slug": "102601-mihono-bourbon",
+   "unique": [
+    100261
+   ],
+   "innate": [
+    200232,
+    200532,
+    200712
+   ]
+  },
+  {
+   "id": 102701,
+   "char": 1027,
+   "name": "Mejiro Ryan",
+   "title": "[Down the Line]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "B",
+    "F",
+    "A",
+    "A",
+    "F"
+   ],
+   "release": "2025-06-26",
+   "slug": "102701-mejiro-ryan",
+   "unique": [
+    10271,
+    100271
+   ],
+   "innate": [
+    200232,
+    200722,
+    200612
+   ]
+  },
+  {
+   "id": 102801,
+   "char": 1028,
+   "name": "Hishi Akebono",
+   "title": "[Buono ☆ Alla Moda]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "A",
+    "B",
+    "F",
+    "G",
+    "B",
+    "A",
+    "C",
+    "G"
+   ],
+   "release": "2025-11-11",
+   "slug": "102801-hishi-akebono",
+   "unique": [
+    100281
+   ],
+   "innate": [
+    200212,
+    201352,
+    201002
+   ]
+  },
+  {
+   "id": 103001,
+   "char": 1030,
+   "name": "Rice Shower",
+   "title": "[Rosy Dreams]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "A",
+    "B",
+    "A",
+    "C",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "103001-rice-shower",
+   "unique": [
+    100301
+   ],
+   "innate": [
+    200861,
+    201342,
+    200742
+   ]
+  },
+  {
+   "id": 103201,
+   "char": 1032,
+   "name": "Agnes Tachyon",
+   "title": "[tach-nology]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "D",
+    "A",
+    "B",
+    "E",
+    "A",
+    "B",
+    "F"
+   ],
+   "release": "2025-06-26",
+   "slug": "103201-agnes-tachyon",
+   "unique": [
+    10321,
+    100321
+   ],
+   "innate": [
+    200132,
+    201152,
+    200572
+   ]
+  },
+  {
+   "id": 103501,
+   "char": 1035,
+   "name": "Winning Ticket",
+   "title": "[Get to Winning!]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "F",
+    "A",
+    "B",
+    "G",
+    "B",
+    "A",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "103501-winning-ticket",
+   "unique": [
+    10351,
+    100351
+   ],
+   "innate": [
+    200152,
+    200732,
+    201402
+   ]
+  },
+  {
+   "id": 103701,
+   "char": 1037,
+   "name": "Eishin Flash",
+   "title": "[Meisterschaft]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "F",
+    "A",
+    "A",
+    "G",
+    "B",
+    "A",
+    "C"
+   ],
+   "release": "2025-10-30",
+   "slug": "103701-eishin-flash",
+   "unique": [
+    100371
+   ],
+   "innate": [
+    200502,
+    201542,
+    201112
+   ]
+  },
+  {
+   "id": 103801,
+   "char": 1038,
+   "name": "Curren Chan",
+   "title": "[Fille Éclair]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "A",
+    "D",
+    "G",
+    "G",
+    "B",
+    "A",
+    "E",
+    "G"
+   ],
+   "release": "2025-07-27",
+   "slug": "103801-curren-chan",
+   "unique": [
+    100381
+   ],
+   "innate": [
+    200462,
+    201372,
+    201012
+   ]
+  },
+  {
+   "id": 104001,
+   "char": 1040,
+   "name": "Gold City",
+   "title": "[Authentic / 1928]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "D",
+    "F",
+    "A",
+    "B",
+    "B",
+    "F",
+    "A",
+    "A",
+    "F"
+   ],
+   "release": "2025-10-07",
+   "slug": "104001-gold-city",
+   "unique": [
+    100401
+   ],
+   "innate": [
+    200052,
+    200692,
+    200602
+   ]
+  },
+  {
+   "id": 104101,
+   "char": 1041,
+   "name": "Sakura Bakushin O",
+   "title": "[Blossom in Learning]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "G",
+    "A",
+    "B",
+    "G",
+    "G",
+    "A",
+    "A",
+    "F",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "104101-sakura-bakushin-o",
+   "unique": [
+    10411,
+    100411
+   ],
+   "innate": [
+    200841,
+    201312,
+    200652
+   ]
+  },
+  {
+   "id": 104501,
+   "char": 1045,
+   "name": "Super Creek",
+   "title": "[Murmuring Stream]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "G",
+    "A",
+    "A",
+    "D",
+    "A",
+    "B",
+    "G"
+   ],
+   "release": "2025-06-26",
+   "slug": "104501-super-creek",
+   "unique": [
+    10451,
+    100451
+   ],
+   "innate": [
+    200352,
+    200742,
+    201372
+   ]
+  },
+  {
+   "id": 104601,
+   "char": 1046,
+   "name": "Smart Falcon",
+   "title": "[LOVE☆4EVER]",
+   "rarity": 3,
+   "apt": [
+    "E",
+    "A",
+    "B",
+    "A",
+    "A",
+    "E",
+    "A",
+    "D",
+    "G",
+    "G"
+   ],
+   "release": "2025-08-11",
+   "slug": "104601-smart-falcon",
+   "unique": [
+    100461
+   ],
+   "innate": [
+    200452,
+    201522,
+    201672
+   ]
+  },
+  {
+   "id": 105001,
+   "char": 1050,
+   "name": "Narita Taishin",
+   "title": "[Nevertheless]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "D",
+    "A",
+    "A",
+    "G",
+    "F",
+    "B",
+    "A"
+   ],
+   "release": "2025-08-03",
+   "slug": "105001-narita-taishin",
+   "unique": [
+    100501
+   ],
+   "innate": [
+    201641,
+    200622,
+    201162
+   ]
+  },
+  {
+   "id": 105201,
+   "char": 1052,
+   "name": "Haru Urara",
+   "title": "[Bestest Prize ♪]",
+   "rarity": 1,
+   "apt": [
+    "G",
+    "A",
+    "A",
+    "B",
+    "G",
+    "G",
+    "G",
+    "G",
+    "A",
+    "B"
+   ],
+   "release": "2025-06-26",
+   "slug": "105201-haru-urara",
+   "unique": [
+    10521,
+    100521
+   ],
+   "innate": [
+    200442,
+    200652,
+    201412
+   ]
+  },
+  {
+   "id": 105601,
+   "char": 1056,
+   "name": "Matikanefukukitaru",
+   "title": "[Rising☆Fortune]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "F",
+    "F",
+    "C",
+    "A",
+    "A",
+    "G",
+    "B",
+    "A",
+    "F"
+   ],
+   "release": "2025-06-26",
+   "slug": "105601-matikanefukukitaru",
+   "unique": [
+    10561,
+    100561
+   ],
+   "innate": [
+    201562,
+    201422,
+    201232
+   ]
+  },
+  {
+   "id": 105602,
+   "char": 1056,
+   "name": "Matikanefukukitaru",
+   "title": "[Lucky Tidings]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "F",
+    "C",
+    "A",
+    "A",
+    "G",
+    "B",
+    "A",
+    "F"
+   ],
+   "release": "2025-11-06",
+   "slug": "105602-matikanefukukitaru",
+   "unique": [
+    110561
+   ],
+   "innate": [
+    200012,
+    200602,
+    201212
+   ]
+  },
+  {
+   "id": 105801,
+   "char": 1058,
+   "name": "Meisho Doto",
+   "title": "[Turbulent Blue]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "F",
+    "A",
+    "A",
+    "F",
+    "A",
+    "B",
+    "E"
+   ],
+   "release": "2025-10-21",
+   "slug": "105801-meisho-doto",
+   "unique": [
+    100581
+   ],
+   "innate": [
+    200472,
+    201112,
+    200582
+   ]
+  },
+  {
+   "id": 106001,
+   "char": 1060,
+   "name": "Nice Nature",
+   "title": "[Poinsettia Ribbon]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "F",
+    "B",
+    "A",
+    "D"
+   ],
+   "release": "2025-06-26",
+   "slug": "106001-nice-nature",
+   "unique": [
+    10601,
+    100601
+   ],
+   "innate": [
+    200122,
+    201162,
+    201442
+   ]
+  },
+  {
+   "id": 106101,
+   "char": 1061,
+   "name": "King Halo",
+   "title": "[King of Emeralds]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "G",
+    "A",
+    "B",
+    "B",
+    "C",
+    "G",
+    "B",
+    "A",
+    "D"
+   ],
+   "release": "2025-06-26",
+   "slug": "106101-king-halo",
+   "unique": [
+    10611,
+    100611
+   ],
+   "innate": [
+    200262,
+    200672,
+    201432
+   ]
+  },
+  {
+   "id": 103002,
+   "char": 1030,
+   "name": "Rice Shower",
+   "title": "[Vampire Makeover!]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "A",
+    "B",
+    "A",
+    "C",
+    "G"
+   ],
+   "release": "2025-11-24",
+   "slug": "103002-rice-shower",
+   "unique": [
+    110301
+   ],
+   "innate": [
+    200771,
+    201172,
+    200562
+   ]
+  },
+  {
+   "id": 104502,
+   "char": 1045,
+   "name": "Super Creek",
+   "title": "[Chiffon-Wrapped Mummy]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "G",
+    "A",
+    "A",
+    "D",
+    "A",
+    "B",
+    "G"
+   ],
+   "release": "2025-11-24",
+   "slug": "104502-super-creek",
+   "unique": [
+    110451
+   ],
+   "innate": [
+    200332,
+    201162,
+    201352
+   ]
+  },
+  {
+   "id": 103901,
+   "char": 1039,
+   "name": "Kawakami Princess",
+   "title": "[Princess of Pink]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "D",
+    "B",
+    "A",
+    "F",
+    "G",
+    "C",
+    "A",
+    "D"
+   ],
+   "release": "2025-12-01",
+   "slug": "103901-kawakami-princess",
+   "unique": [
+    100391
+   ],
+   "innate": [
+    200492,
+    201072,
+    200612
+   ]
+  },
+  {
+   "id": 102501,
+   "char": 1025,
+   "name": "Manhattan Cafe",
+   "title": "[Creeping Shadow]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "F",
+    "B",
+    "A",
+    "G",
+    "C",
+    "A",
+    "C"
+   ],
+   "release": "2025-12-08",
+   "slug": "102501-manhattan-cafe",
+   "unique": [
+    100251
+   ],
+   "innate": [
+    200232,
+    201222,
+    201422
+   ]
+  },
+  {
+   "id": 101702,
+   "char": 1017,
+   "name": "Symboli Rudolf",
+   "title": "[Archer by Moonlight]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "A",
+    "B",
+    "A",
+    "A",
+    "C"
+   ],
+   "release": "2025-12-14",
+   "slug": "101702-symboli-rudolf",
+   "unique": [
+    110171
+   ],
+   "innate": [
+    200192,
+    200752,
+    200562
+   ]
+  },
+  {
+   "id": 104002,
+   "char": 1040,
+   "name": "Gold City",
+   "title": "[Autumn Cosmos]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "D",
+    "F",
+    "A",
+    "B",
+    "B",
+    "F",
+    "A",
+    "A",
+    "F"
+   ],
+   "release": "2025-12-14",
+   "slug": "104002-gold-city",
+   "unique": [
+    110401
+   ],
+   "innate": [
+    200232,
+    201092,
+    201692
+   ]
+  },
+  {
+   "id": 104801,
+   "char": 1048,
+   "name": "Tosen Jordan",
+   "title": "[Jokester ☆ Vibes]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "F",
+    "A",
+    "B",
+    "C",
+    "A",
+    "B",
+    "G"
+   ],
+   "release": "2025-12-18",
+   "slug": "104801-tosen-jordan",
+   "unique": [
+    100481
+   ],
+   "innate": [
+    200302,
+    200602,
+    201102
+   ]
+  },
+  {
+   "id": 105901,
+   "char": 1059,
+   "name": "Mejiro Dober",
+   "title": "[Off the Line]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "A",
+    "A",
+    "F",
+    "C",
+    "B",
+    "A",
+    "G"
+   ],
+   "release": "2025-12-28",
+   "slug": "105901-mejiro-dober",
+   "unique": [
+    100591
+   ],
+   "innate": [
+    200062,
+    201442,
+    201142
+   ]
+  },
+  {
+   "id": 100602,
+   "char": 1006,
+   "name": "Oguri Cap",
+   "title": "[Ashen Miracle]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "B",
+    "E",
+    "A",
+    "A",
+    "B",
+    "F",
+    "A",
+    "A",
+    "D"
+   ],
+   "release": "2026-01-05",
+   "slug": "100602-oguri-cap",
+   "unique": [
+    110061
+   ],
+   "innate": [
+    201621,
+    200752,
+    201352
+   ]
+  },
+  {
+   "id": 102302,
+   "char": 1023,
+   "name": "Biwa Hayahide",
+   "title": "[Rouge Caroler]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "F",
+    "C",
+    "A",
+    "A",
+    "E",
+    "A",
+    "B",
+    "E"
+   ],
+   "release": "2026-01-05",
+   "slug": "102302-biwa-hayahide",
+   "unique": [
+    110231
+   ],
+   "innate": [
+    200512,
+    201202,
+    200572
+   ]
+  },
+  {
+   "id": 102201,
+   "char": 1022,
+   "name": "Fine Motion",
+   "title": "[Noble Seamair]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "A",
+    "A",
+    "C",
+    "D",
+    "A",
+    "E",
+    "C"
+   ],
+   "release": "2026-01-15",
+   "slug": "102201-fine-motion",
+   "unique": [
+    100221
+   ],
+   "innate": [
+    200192,
+    200582,
+    201112
+   ]
+  },
+  {
+   "id": 102101,
+   "char": 1021,
+   "name": "Tamamo Cross",
+   "title": "[Fast as Lightning]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "G",
+    "E",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "A"
+   ],
+   "release": "2026-01-22",
+   "slug": "102101-tamamo-cross",
+   "unique": [
+    100211
+   ],
+   "innate": [
+    201611,
+    201132,
+    200592
+   ]
+  },
+  {
+   "id": 101502,
+   "char": 1015,
+   "name": "TM Opera O",
+   "title": "[New Year, Same Radiance!]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "E",
+    "A",
+    "A",
+    "C",
+    "A",
+    "A",
+    "G"
+   ],
+   "release": "2026-01-29",
+   "slug": "101502-tm-opera-o",
+   "unique": [
+    110151
+   ],
+   "innate": [
+    201312,
+    202012,
+    200352
+   ]
+  },
+  {
+   "id": 105202,
+   "char": 1052,
+   "name": "Haru Urara",
+   "title": "[New Year ♪ New Urara!]",
+   "rarity": 3,
+   "apt": [
+    "G",
+    "A",
+    "A",
+    "A",
+    "G",
+    "G",
+    "G",
+    "G",
+    "A",
+    "B"
+   ],
+   "release": "2026-01-29",
+   "slug": "105202-haru-urara",
+   "unique": [
+    110521
+   ],
+   "innate": [
+    200452,
+    201072,
+    201402
+   ]
+  },
+  {
+   "id": 106901,
+   "char": 1069,
+   "name": "Sakura Chiyono O",
+   "title": "[Strength in Full Bloom]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "A",
+    "A",
+    "E",
+    "B",
+    "A",
+    "F",
+    "G"
+   ],
+   "release": "2026-02-11",
+   "slug": "106901-sakura-chiyono-o",
+   "unique": [
+    100691
+   ],
+   "innate": [
+    200172,
+    200582,
+    201112
+   ]
+  },
+  {
+   "id": 102602,
+   "char": 1026,
+   "name": "Mihono Bourbon",
+   "title": "[CODE: ICING]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "C",
+    "B",
+    "A",
+    "B",
+    "A",
+    "E",
+    "G",
+    "G"
+   ],
+   "release": "2026-02-18",
+   "slug": "102602-mihono-bourbon",
+   "unique": [
+    110261
+   ],
+   "innate": [
+    200432,
+    200542,
+    200762
+   ]
+  },
+  {
+   "id": 103702,
+   "char": 1037,
+   "name": "Eishin Flash",
+   "title": "[Precise Chocolatier]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "F",
+    "A",
+    "A",
+    "G",
+    "B",
+    "A",
+    "C"
+   ],
+   "release": "2026-02-18",
+   "slug": "103702-eishin-flash",
+   "unique": [
+    110371
+   ],
+   "innate": [
+    200302,
+    200592,
+    201152
+   ]
+  },
+  {
+   "id": 107101,
+   "char": 1071,
+   "name": "Mejiro Ardan",
+   "title": "[Crystalline]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "E",
+    "B",
+    "A",
+    "D",
+    "C",
+    "A",
+    "D",
+    "G"
+   ],
+   "release": "2026-02-25",
+   "slug": "107101-mejiro-ardan",
+   "unique": [
+    100711
+   ],
+   "innate": [
+    200022,
+    200572,
+    201702
+   ]
+  },
+  {
+   "id": 103301,
+   "char": 1033,
+   "name": "Admire Vega",
+   "title": "[Starry Nocturne]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "C",
+    "A",
+    "C",
+    "G",
+    "G",
+    "B",
+    "A"
+   ],
+   "release": "2026-03-05",
+   "slug": "103301-admire-vega",
+   "unique": [
+    100331
+   ],
+   "innate": [
+    200492,
+    201152,
+    201492
+   ]
+  },
+  {
+   "id": 106201,
+   "char": 1062,
+   "name": "Matikanetannhauser",
+   "title": "[Clippety-Tippety-Clop]",
+   "rarity": 2,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "D",
+    "A",
+    "A",
+    "F",
+    "A",
+    "A",
+    "E"
+   ],
+   "release": "2026-03-12",
+   "slug": "106201-matikanetannhauser",
+   "unique": [
+    10621,
+    100621
+   ],
+   "innate": [
+    200482,
+    201212,
+    200602
+   ]
+  },
+  {
+   "id": 106801,
+   "char": 1068,
+   "name": "Kitasan Black",
+   "title": "[Gilded Shrine to Glory]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "A",
+    "A",
+    "B",
+    "C",
+    "G"
+   ],
+   "release": "2026-03-12",
+   "slug": "106801-kitasan-black",
+   "unique": [
+    100681
+   ],
+   "innate": [
+    200432,
+    201172,
+    200532
+   ]
+  },
+  {
+   "id": 106701,
+   "char": 1067,
+   "name": "Satono Diamond",
+   "title": "[Natural Brilliance]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "G",
+    "B",
+    "A",
+    "D"
+   ],
+   "release": "2026-03-22",
+   "slug": "106701-satono-diamond",
+   "unique": [
+    100671
+   ],
+   "innate": [
+    200012,
+    201692,
+    201102
+   ]
+  },
+  {
+   "id": 107401,
+   "char": 1074,
+   "name": "Mejiro Bright",
+   "title": "[Brunissage Line]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "C",
+    "A",
+    "A",
+    "G",
+    "D",
+    "A",
+    "A"
+   ],
+   "release": "2026-03-26",
+   "slug": "107401-mejiro-bright",
+   "unique": [
+    100741
+   ],
+   "innate": [
+    200472,
+    201462,
+    202072
+   ]
+  },
+  {
+   "id": 100502,
+   "char": 1005,
+   "name": "Fuji Kiseki",
+   "title": "[Succès Étoilé]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "B",
+    "A",
+    "B",
+    "E",
+    "C",
+    "A",
+    "C",
+    "G"
+   ],
+   "release": "2026-04-05",
+   "slug": "100502-fuji-kiseki",
+   "unique": [
+    110051
+   ],
+   "innate": [
+    200771,
+    201042,
+    200582
+   ]
+  },
+  {
+   "id": 102002,
+   "char": 1020,
+   "name": "Seiun Sky",
+   "title": "[Soirée des Chatons]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "release": "2026-04-05",
+   "slug": "102002-seiun-sky",
+   "unique": [
+    110201
+   ],
+   "innate": [
+    200172,
+    200712,
+    200542
+   ]
+  },
+  {
+   "id": 105101,
+   "char": 1051,
+   "name": "Nishino Flower",
+   "title": "[Layered Petals]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "A",
+    "A",
+    "E",
+    "G",
+    "F",
+    "A",
+    "A",
+    "G"
+   ],
+   "release": "2026-04-12",
+   "slug": "105101-nishino-flower",
+   "unique": [
+    100511
+   ],
+   "innate": [
+    200362,
+    201062,
+    201342
+   ]
+  },
+  {
+   "id": 107201,
+   "char": 1072,
+   "name": "Yaeno Muteki",
+   "title": "[Blazed Head, Covered Fists]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "B",
+    "A",
+    "E",
+    "F",
+    "A",
+    "A",
+    "G"
+   ],
+   "release": "2026-04-20",
+   "slug": "107201-yaeno-muteki",
+   "unique": [
+    100721
+   ],
+   "innate": [
+    200462,
+    200732,
+    201322
+   ]
+  },
+  {
+   "id": 106002,
+   "char": 1060,
+   "name": "Nice Nature",
+   "title": "[Run & Win]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "F",
+    "B",
+    "A",
+    "D"
+   ],
+   "release": "2026-04-26",
+   "slug": "106002-nice-nature",
+   "unique": [
+    110601
+   ],
+   "innate": [
+    200492,
+    201152,
+    201542
+   ]
+  },
+  {
+   "id": 106102,
+   "char": 1061,
+   "name": "King Halo",
+   "title": "[Cheerleader in Noble White]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "A",
+    "B",
+    "B",
+    "C",
+    "G",
+    "B",
+    "A",
+    "D"
+   ],
+   "release": "2026-04-26",
+   "slug": "106102-king-halo",
+   "unique": [
+    110611
+   ],
+   "innate": [
+    200172,
+    200672,
+    200612
+   ]
+  },
+  {
+   "id": 103101,
+   "char": 1031,
+   "name": "Ines Fujin",
+   "title": "[Always Electrifying]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "A",
+    "A",
+    "C",
+    "A",
+    "C",
+    "G",
+    "G"
+   ],
+   "release": "2026-04-30",
+   "slug": "103101-ines-fujin",
+   "unique": [
+    100311
+   ],
+   "innate": [
+    201651,
+    201282,
+    202132
+   ]
+  },
+  {
+   "id": 106401,
+   "char": 1064,
+   "name": "Mejiro Palmer",
+   "title": "[Line Breakthrough]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "F",
+    "A",
+    "A",
+    "A",
+    "E",
+    "F",
+    "G"
+   ],
+   "release": "2026-05-10",
+   "slug": "106401-mejiro-palmer",
+   "unique": [
+    100641
+   ],
+   "innate": [
+    201661,
+    201242,
+    201192
+   ]
+  },
+  {
+   "id": 102202,
+   "char": 1022,
+   "name": "Fine Motion",
+   "title": "[Titania]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "A",
+    "A",
+    "C",
+    "D",
+    "A",
+    "E",
+    "C"
+   ],
+   "release": "2026-05-18",
+   "slug": "102202-fine-motion",
+   "unique": [
+    110221
+   ],
+   "innate": [
+    200152,
+    201902,
+    201052
+   ]
+  },
+  {
+   "id": 103802,
+   "char": 1038,
+   "name": "Curren Chan",
+   "title": "[Ma Chérie of the New Moon]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "A",
+    "D",
+    "G",
+    "G",
+    "B",
+    "A",
+    "E",
+    "G"
+   ],
+   "release": "2026-05-18",
+   "slug": "103802-curren-chan",
+   "unique": [
+    110381
+   ],
+   "innate": [
+    200851,
+    201322,
+    201012
+   ]
+  },
+  {
+   "id": 103401,
+   "char": 1034,
+   "name": "Inari One",
+   "title": "[Edomurasaki]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "A",
+    "F",
+    "B",
+    "A",
+    "A",
+    "G",
+    "B",
+    "B",
+    "A"
+   ],
+   "release": "2026-05-28",
+   "slug": "103401-inari-one",
+   "unique": [
+    100341
+   ],
+   "innate": [
+    201611,
+    201452,
+    202002
+   ]
+  },
+  {
+   "id": 104401,
+   "char": 1044,
+   "name": "Sweep Tosho",
+   "title": "[Platanus Witch]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "A",
+    "A",
+    "D",
+    "G",
+    "G",
+    "A",
+    "A"
+   ],
+   "release": "2026-06-04",
+   "slug": "104401-sweep-tosho",
+   "unique": [
+    100441
+   ],
+   "innate": [
+    200781,
+    201482,
+    202082
+   ]
+  },
+  {
+   "id": 101002,
+   "char": 1010,
+   "name": "Taiki Shuttle",
+   "title": "[Bubblegum☆Memories]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "B",
+    "A",
+    "A",
+    "E",
+    "G",
+    "C",
+    "A",
+    "E",
+    "G"
+   ],
+   "release": "2026-06-11",
+   "slug": "101002-taiki-shuttle",
+   "unique": [
+    110101
+   ],
+   "innate": [
+    200162,
+    200682,
+    201902
+   ]
+  },
+  {
+   "id": 105902,
+   "char": 1059,
+   "name": "Mejiro Dober",
+   "title": "[Sapphire Sojourn]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "A",
+    "A",
+    "F",
+    "C",
+    "B",
+    "A",
+    "G"
+   ],
+   "release": "2026-06-11",
+   "slug": "105902-mejiro-dober",
+   "unique": [
+    110591
+   ],
+   "innate": [
+    200062,
+    202122,
+    202082
+   ]
+  },
+  {
+   "id": 103601,
+   "char": 1036,
+   "name": "Air Shakur",
+   "title": "[unsigned]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "E",
+    "A",
+    "A",
+    "G",
+    "C",
+    "A",
+    "A"
+   ],
+   "release": "2026-06-18",
+   "slug": "103601-air-shakur",
+   "unique": [
+    100361
+   ],
+   "innate": [
+    200462,
+    202102,
+    201452
+   ]
+  },
+  {
+   "id": 100103,
+   "char": 1001,
+   "name": "Special Week",
+   "title": "[Ruler of Japan]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "C",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "C"
+   ],
+   "release": "2026-06-25",
+   "slug": "100103-special-week",
+   "unique": [
+    120011
+   ],
+   "innate": [
+    200332,
+    201212,
+    200612
+   ]
+  },
+  {
+   "id": 100702,
+   "char": 1007,
+   "name": "Gold Ship",
+   "title": "[RUN! RUIN! LAUNCHER!]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "G",
+    "B",
+    "B",
+    "A"
+   ],
+   "release": "2026-07-02",
+   "slug": "100702-gold-ship",
+   "unique": [
+    110071
+   ],
+   "innate": [
+    201562,
+    200752,
+    201482
+   ]
+  },
+  {
+   "id": 101303,
+   "char": 1013,
+   "name": "Mejiro McQueen",
+   "title": "[Fair Lady of the Waves]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "F",
+    "A",
+    "A",
+    "B",
+    "A",
+    "D",
+    "F"
+   ],
+   "release": "2026-07-02",
+   "slug": "101303-mejiro-mcqueen",
+   "unique": [
+    120131
+   ],
+   "innate": [
+    200432,
+    201532,
+    202012
+   ]
+  },
+  {
+   "id": 105301,
+   "char": 1053,
+   "name": "Bamboo Memory",
+   "title": "[Iron Ambition]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "D",
+    "A",
+    "A",
+    "C",
+    "G",
+    "G",
+    "E",
+    "A",
+    "C"
+   ],
+   "release": "2026-07-07",
+   "slug": "105301-bamboo-memory",
+   "unique": [
+    100531
+   ],
+   "innate": [
+    200462,
+    200612,
+    202112
+   ]
+  },
+  {
+   "id": 109801,
+   "char": 1098,
+   "name": "Copano Rickey",
+   "title": "[Eightfold☆Fortune]",
+   "rarity": 3,
+   "apt": [
+    "F",
+    "A",
+    "C",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "C",
+    "G"
+   ],
+   "release": "2026-07-16",
+   "slug": "109801-copano-rickey",
+   "unique": [
+    100981
+   ],
+   "innate": [
+    202262,
+    201532,
+    201112
+   ]
+  },
+  {
+   "id": 104602,
+   "char": 1046,
+   "name": "Smart Falcon",
+   "title": "[Twilight Triumph]",
+   "rarity": 3,
+   "apt": [
+    "E",
+    "A",
+    "B",
+    "A",
+    "A",
+    "E",
+    "A",
+    "D",
+    "G",
+    "G"
+   ],
+   "release": "2026-07-22",
+   "slug": "104602-smart-falcon",
+   "unique": [
+    110461
+   ],
+   "innate": [
+    201672,
+    201252,
+    202132
+   ]
+  },
+  {
+   "id": 103502,
+   "char": 1035,
+   "name": "Winning Ticket",
+   "title": "[Dream Deliverer]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "F",
+    "A",
+    "B",
+    "G",
+    "B",
+    "A",
+    "G"
+   ],
+   "release": "2026-07-27",
+   "slug": "103502-winning-ticket",
+   "unique": [
+    110351
+   ],
+   "innate": [
+    202172,
+    201412,
+    201702
+   ]
+  },
+  {
+   "id": 105002,
+   "char": 1050,
+   "name": "Narita Taishin",
+   "title": "[Difference Engineer]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "D",
+    "A",
+    "A",
+    "G",
+    "F",
+    "B",
+    "A"
+   ],
+   "release": "2026-07-27",
+   "slug": "105002-narita-taishin",
+   "unique": [
+    110501
+   ],
+   "innate": [
+    200492,
+    202382,
+    202082
+   ]
+  },
+  {
+   "id": 102901,
+   "char": 1029,
+   "name": "Yukino Bijin",
+   "title": "[Darl'n Snowflake]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "B",
+    "D",
+    "A",
+    "A",
+    "E",
+    "C",
+    "A",
+    "F",
+    "G"
+   ],
+   "release": "2026-08-05",
+   "slug": "102901-yukino-bijin",
+   "unique": [
+    100291
+   ],
+   "innate": [
+    200492,
+    201102,
+    201342
+   ]
+  },
+  {
+   "id": 104201,
+   "char": 1042,
+   "name": "Seeking the Pearl",
+   "title": "[Rocket☆Star]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "A",
+    "A",
+    "E",
+    "G",
+    "C",
+    "A",
+    "A",
+    "B"
+   ],
+   "release": "2026-08-12",
+   "slug": "104201-seeking-the-pearl",
+   "unique": [
+    100421
+   ],
+   "innate": [
+    200152,
+    200962,
+    201072
+   ]
+  },
+  {
+   "id": 101902,
+   "char": 1019,
+   "name": "Agnes Digital",
+   "title": "[Fanatic♡Jiangshi]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "A",
+    "F",
+    "A",
+    "A",
+    "G",
+    "G",
+    "A",
+    "A",
+    "B"
+   ],
+   "release": "2026-08-18",
+   "slug": "101902-agnes-digital",
+   "unique": [
+    110191
+   ],
+   "innate": [
+    202272,
+    200462,
+    200702
+   ]
+  },
+  {
+   "id": 105802,
+   "char": 1058,
+   "name": "Meisho Doto",
+   "title": "[Dot-o'-Lantern]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "E",
+    "G",
+    "F",
+    "A",
+    "A",
+    "F",
+    "A",
+    "B",
+    "E"
+   ],
+   "release": "2026-08-18",
+   "slug": "105802-meisho-doto",
+   "unique": [
+    110581
+   ],
+   "innate": [
+    200352,
+    201902,
+    201102
+   ]
+  },
+  {
+   "id": 108701,
+   "char": 1087,
+   "name": "Aston Machan",
+   "title": "[Flare]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "A",
+    "B",
+    "G",
+    "G",
+    "A",
+    "A",
+    "G",
+    "G"
+   ],
+   "release": "2026-08-25",
+   "slug": "108701-aston-machan",
+   "unique": [
+    100871
+   ],
+   "innate": [
+    200162,
+    202042,
+    200532
+   ]
+  },
+  {
+   "id": 107801,
+   "char": 1078,
+   "name": "Yamanin Zephyr",
+   "title": "[Fluttertail Spirit]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "D",
+    "B",
+    "A",
+    "A",
+    "G",
+    "E",
+    "A",
+    "C",
+    "G"
+   ],
+   "release": "2026-09-01",
+   "slug": "107801-yamanin-zephyr",
+   "unique": [
+    100781
+   ],
+   "innate": [
+    200302,
+    201052,
+    202412
+   ]
+  },
+  {
+   "id": 102102,
+   "char": 1021,
+   "name": "Tamamo Cross",
+   "title": "[Raging Thunder]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "F",
+    "G",
+    "E",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "A"
+   ],
+   "release": "2026-09-07",
+   "slug": "102102-tamamo-cross",
+   "unique": [
+    110211
+   ],
+   "innate": [
+    200462,
+    200722,
+    201902
+   ]
+  },
+  {
+   "id": 103402,
+   "char": 1034,
+   "name": "Inari One",
+   "title": "[Golden Dream]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "A",
+    "F",
+    "B",
+    "A",
+    "A",
+    "G",
+    "B",
+    "B",
+    "A"
+   ],
+   "release": "2026-09-07",
+   "slug": "103402-inari-one",
+   "unique": [
+    110341
+   ],
+   "innate": [
+    200952,
+    200752,
+    200642
+   ]
+  },
+  {
+   "id": 104901,
+   "char": 1049,
+   "name": "Nakayama Festa",
+   "title": "[Desperate Measures]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "B",
+    "G",
+    "A",
+    "A",
+    "D"
+   ],
+   "release": "2026-09-15",
+   "slug": "104901-nakayama-festa",
+   "unique": [
+    100491
+   ],
+   "innate": [
+    202442,
+    202032,
+    201702
+   ]
+  },
+  {
+   "id": 110001,
+   "char": 1100,
+   "name": "Wonder Acute",
+   "title": "[Butterfly Sting]",
+   "rarity": 3,
+   "apt": [
+    "G",
+    "A",
+    "D",
+    "A",
+    "A",
+    "E",
+    "C",
+    "A",
+    "C",
+    "E"
+   ],
+   "release": "2026-09-24",
+   "slug": "110001-wonder-acute",
+   "unique": [
+    101001
+   ],
+   "innate": [
+    202302,
+    201532,
+    201072
+   ]
+  },
+  {
+   "id": 100802,
+   "char": 1008,
+   "name": "Vodka",
+   "title": "[Fiery Aqua Vitae]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "A",
+    "A",
+    "E",
+    "C",
+    "B",
+    "A",
+    "F"
+   ],
+   "release": "2026-09-28",
+   "slug": "100802-vodka",
+   "unique": [
+    110081
+   ],
+   "innate": [
+    202452,
+    200492,
+    201112
+   ]
+  },
+  {
+   "id": 100902,
+   "char": 1009,
+   "name": "Daiwa Scarlet",
+   "title": "[Nuit Étoilée de Scarlet]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A",
+    "E",
+    "G"
+   ],
+   "release": "2026-09-28",
+   "slug": "100902-daiwa-scarlet",
+   "unique": [
+    110091
+   ],
+   "innate": [
+    202462,
+    201282,
+    202012
+   ]
+  },
+  {
+   "id": 104701,
+   "char": 1047,
+   "name": "Zenno Rob Roy",
+   "title": "[Heroic Author]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "E",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "E"
+   ],
+   "release": "2026-10-07",
+   "slug": "104701-zenno-rob-roy",
+   "unique": [
+    100471
+   ],
+   "innate": [
+    200192,
+    200572,
+    201112
+   ]
+  },
+  {
+   "id": 101602,
+   "char": 1016,
+   "name": "Narita Brian",
+   "title": "[Ravenous Wolf]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "F",
+    "B",
+    "A",
+    "A",
+    "G",
+    "A",
+    "A",
+    "D"
+   ],
+   "release": "2026-10-14",
+   "slug": "101602-narita-brian",
+   "unique": [
+    110161
+   ],
+   "innate": [
+    200172,
+    202472,
+    202482
+   ]
+  },
+  {
+   "id": 106702,
+   "char": 1067,
+   "name": "Satono Diamond",
+   "title": "[Jade's Prosperity]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "C",
+    "A",
+    "A",
+    "G",
+    "B",
+    "A",
+    "D"
+   ],
+   "release": "2026-10-20",
+   "slug": "106702-satono-diamond",
+   "unique": [
+    110671
+   ],
+   "innate": [
+    202422,
+    201222,
+    202122
+   ]
+  },
+  {
+   "id": 106802,
+   "char": 1068,
+   "name": "Kitasan Black",
+   "title": "[Crane's Ambition]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "A",
+    "A",
+    "B",
+    "C",
+    "G"
+   ],
+   "release": "2026-10-20",
+   "slug": "106802-kitasan-black",
+   "unique": [
+    110681
+   ],
+   "innate": [
+    201262,
+    200532,
+    200542
+   ]
+  },
+  {
+   "id": 109901,
+   "char": 1099,
+   "name": "Hokko Tarumae",
+   "title": "[Starry Lightship]",
+   "rarity": 3,
+   "apt": [
+    "G",
+    "A",
+    "F",
+    "A",
+    "A",
+    "E",
+    "B",
+    "A",
+    "G",
+    "G"
+   ],
+   "release": "2026-10-24",
+   "slug": "109901-hokko-tarumae",
+   "unique": [
+    100991
+   ],
+   "innate": [
+    202202,
+    201672,
+    200562
+   ]
+  },
+  {
+   "id": 106501,
+   "char": 1065,
+   "name": "Daitaku Helios",
+   "title": "[Fun☆Fun☆Party Night]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "B",
+    "A",
+    "B",
+    "E",
+    "A",
+    "A",
+    "G",
+    "G"
+   ],
+   "release": "2026-11-05",
+   "slug": "106501-daitaku-helios",
+   "unique": [
+    100651
+   ],
+   "innate": [
+    202502,
+    200302,
+    201052
+   ]
+  },
+  {
+   "id": 102702,
+   "char": 1027,
+   "name": "Mejiro Ryan",
+   "title": "[Marguerite Latte]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "E",
+    "C",
+    "A",
+    "B",
+    "F",
+    "A",
+    "A",
+    "F"
+   ],
+   "release": "2026-11-09",
+   "slug": "102702-mejiro-ryan",
+   "unique": [
+    110271
+   ],
+   "innate": [
+    202172,
+    201342,
+    200292
+   ]
+  },
+  {
+   "id": 103102,
+   "char": 1031,
+   "name": "Ines Fujin",
+   "title": "[Melt Your Heart]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "A",
+    "A",
+    "C",
+    "A",
+    "C",
+    "G",
+    "G"
+   ],
+   "release": "2026-11-09",
+   "slug": "103102-ines-fujin",
+   "unique": [
+    110311
+   ],
+   "innate": [
+    201601,
+    200432,
+    201252
+   ]
+  },
+  {
+   "id": 104301,
+   "char": 1043,
+   "name": "Shinko Windy",
+   "title": "[Wicked Punk]",
+   "rarity": 3,
+   "apt": [
+    "F",
+    "A",
+    "C",
+    "A",
+    "B",
+    "G",
+    "G",
+    "A",
+    "B",
+    "F"
+   ],
+   "release": "2026-11-21",
+   "slug": "104301-shinko-windy",
+   "unique": [
+    100431
+   ],
+   "innate": [
+    202343,
+    200162,
+    202282
+   ]
+  },
+  {
+   "id": 105701,
+   "char": 1057,
+   "name": "Mr. C.B.",
+   "title": "[Clear Bliss]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "G",
+    "B",
+    "A",
+    "A",
+    "G",
+    "E",
+    "A",
+    "A"
+   ],
+   "release": "2026-12-01",
+   "slug": "105701-mr-cb",
+   "unique": [
+    100571
+   ],
+   "innate": [
+    201142,
+    202522,
+    200642
+   ]
+  },
+  {
+   "id": 106601,
+   "char": 1066,
+   "name": "Twin Turbo",
+   "title": "[Turbo Engine! Full Throttle!]",
+   "rarity": 1,
+   "apt": [
+    "A",
+    "F",
+    "G",
+    "A",
+    "A",
+    "E",
+    "A",
+    "G",
+    "G",
+    "G"
+   ],
+   "release": "2026-12-01",
+   "slug": "106601-twin-turbo",
+   "unique": [
+    10661,
+    100661
+   ],
+   "innate": [
+    202392,
+    201282,
+    200532
+   ]
+  },
+  {
+   "id": 108501,
+   "char": 1085,
+   "name": "Daiichi Ruby",
+   "title": "[Opulent Gem]",
+   "rarity": 3,
+   "apt": [
+    "A",
+    "G",
+    "A",
+    "A",
+    "C",
+    "G",
+    "E",
+    "B",
+    "A",
+    "A"
+   ],
+   "release": "2026-12-14",
+   "slug": "108501-daiichi-ruby",
+   "unique": [
+    100851
+   ],
+   "innate": [
+    202542,
+    200502,
+    202402
+   ]
+  }
+ ]
+}
