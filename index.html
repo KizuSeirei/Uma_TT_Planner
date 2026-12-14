@@ -8,49 +8,61 @@
 :root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--mute:#5d6b7a;--line:#d5dce3;--ok:#1f7a4d;--okbg:#e0f2e8;--low:#a4361f;--lowbg:#fbe5df;--accent:#2563a8}
 @media(prefers-color-scheme:dark){:root{--bg:#14191f;--card:#1d242c;--ink:#e6ebf0;--mute:#97a4b2;--line:#34404c;--ok:#7bd3a0;--okbg:#1d3a2b;--low:#f0a08c;--lowbg:#45241d;--accent:#7fb2ea}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 8px}
-h1{font-size:1.6rem;margin:0 0 4px}
-h2{font-size:1.05rem;margin:0}
+body{margin:0;padding-bottom:5rem;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1700px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.4rem;margin:0}
+h2{font-size:1rem;margin:0 0 2px}
 .sub,.meta,.mute{color:var(--mute)}
-.sub{margin:0 0 16px}
+.sub{margin:2px 0 0;font-size:.9rem}
 .meta{font-size:.9rem}
-.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px;align-items:start}
+#teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:1100px){#teams{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
 @media(max-width:820px){.layout{grid-template-columns:1fr}}
-section,aside{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+section,aside{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
 aside{position:sticky;top:12px}
 @media(max-width:820px){aside{position:static}}
 input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.tools input{flex:1 1 140px;min-width:0}
-#list{display:grid;gap:6px;max-height:70vh;overflow:auto}
-.card{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:6px 8px}
+.tools{display:grid;gap:6px;margin:8px 0}
+#list{display:grid;gap:6px;max-height:calc(100vh - 15rem);min-height:8rem;overflow:auto}
+@media(max-width:820px){#list{max-height:40vh}}
+.card{display:flex;gap:8px;align-items:center;text-align:left;width:100%;padding:6px}
 .card.sel{outline:2px solid var(--accent)}
-.apt{font-size:.8rem;color:var(--mute)}
+.cinfo{flex:1;min-width:0;font-size:.9rem}
 .pic{width:44px;height:44px;border-radius:6px;object-fit:cover;flex:none}
-.slot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.slot{border:1px dashed var(--line);border-radius:8px;padding:6px;margin-top:8px}
 .slot.filled{border-style:solid}
 .slot.over{outline:2px solid var(--accent)}
-.drop{flex:1;border:none;background:none;color:var(--mute);text-align:left;padding:10px 4px}
-.info{flex:1 1 200px;min-width:0}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.chip{border-radius:999px;padding:1px 9px;font-size:.85rem}
-.ok{background:var(--okbg);color:var(--ok)}
-.low{background:var(--lowbg);color:var(--low)}
-#msg{min-height:1.4em;color:var(--low);margin:0 0 8px}
+.drop{width:100%;min-height:84px;border:none;background:none;color:var(--mute);text-align:center}
+.head{display:flex;gap:6px;align-items:flex-start}
+.info{flex:1;min-width:0;font-size:.9rem;overflow-wrap:anywhere}
+.x{padding:0 7px;line-height:1.3}
+.ar{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:3px}
+.ap{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:6px;padding:1px 2px;font-size:.62rem;line-height:1.2;background:var(--bg);color:var(--mute)}
+.ap b{font-size:.95rem;color:var(--ink)}
+.ap.ok{background:var(--okbg);color:var(--ok)}.ap.ok b{color:var(--ok)}
+.ap.low{background:var(--lowbg);color:var(--low)}.ap.low b{color:var(--low)}
+.ap.use{outline:2px solid var(--accent);outline-offset:-1px}
+.pos{cursor:pointer}
+#msg{min-height:1.3em;color:var(--low);margin:0 0 6px;font-size:.9rem}
 a{color:var(--accent)}
-footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);font-size:.85rem}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:.8rem;color:var(--mute);text-align:center}
 </style>
 </head>
 <body>
 <main>
-  <h1>Team Trials Planner</h1>
-  <p class="sub">Drag a trainee into a slot, or tap one and then tap a slot. Green means the aptitude is A or better.</p>
+  <div class="top">
+    <div>
+      <h1>Team Trials Planner</h1>
+      <p class="sub">Drag a trainee into a slot, or tap one and then tap a slot. Click a position to choose it. Green is A or better; outlined cells are the ones that slot uses. Your team is saved in the page address.</p>
+    </div>
+    <button id="clear" type="button">Clear team</button>
+  </div>
   <p id="msg" role="status"></p>
   <div class="layout">
-    <div id="teams"></div>
     <aside>
       <h2>Trainees <span id="count" class="meta"></span></h2>
       <div class="tools">
@@ -59,9 +71,8 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);fo
       </div>
       <div id="list"></div>
     </aside>
+    <div id="teams"></div>
   </div>
-  <p><button id="clear">Clear team</button></p>
-  <p class="meta">Your team is stored in the page address. Copy the link to share it.</p>
 </main>
 <footer>
   Character data from <a href="https://gametora.com/umamusume">GameTora</a>, used with the creator's permission.
@@ -71,6 +82,8 @@ footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);fo
 // Aptitude order in the data: turf, dirt, sprint, mile, medium, long, front, pace, late, end
 const GR = 'GFEDCBAS', PER = 3;
 const CATS = [['Sprint', 2, 0], ['Mile', 3, 0], ['Medium', 4, 0], ['Long', 5, 0], ['Dirt', null, 1]]; // name, distance index, track index
+const TRACK = [['Turf', 0], ['Dirt', 1]], DIST = [['Sprint', 2], ['Mile', 3], ['Medium', 4], ['Long', 5]];
+const POS = [['Front', 6], ['Pace', 7], ['Late', 8], ['End', 9]];
 const STYLES = ['Front Runner', 'Pace Chaser', 'Late Surger', 'End Closer'];
 const today = new Date().toISOString().slice(0, 10);
 const $ = (id) => document.getElementById(id);
@@ -88,7 +101,20 @@ let selected = null, query = '', fit = 'all';
 const best = (c) => { const a = c.apt.slice(6); return a.indexOf(a.reduce((m, v) => (GR.indexOf(v) > GR.indexOf(m) ? v : m))); };
 const good = (v) => GR.indexOf(v) >= 6;
 const fits = (c, [, d, t]) => good(c.apt[t]) && (d === null || good(c.apt[d]));
-const chip = ([k, v]) => `<span class="chip ${good(v) ? 'ok' : 'low'}">${k}: ${v}</span>`;
+
+// Three rows: track, distance, position. With ctx (a slot) the cells it uses are outlined and positions are clickable.
+function aptGrid(c, ctx) {
+  const mk = ([label, idx], k) => {
+    const v = c.apt[idx], isPos = ctx && k !== undefined;
+    const use = ctx && (idx === ctx.track || idx === ctx.dist || (isPos && k === ctx.style));
+    const cls = 'ap' + (good(v) ? ' ok' : use ? ' low' : '') + (use ? ' use' : '');
+    const inner = `${label}<b>${v}</b>`;
+    return isPos
+      ? `<button type="button" class="${cls} pos" data-k="${k}" title="${STYLES[k]}" aria-pressed="${k === ctx.style}">${inner}</button>`
+      : `<span class="${cls}">${inner}</span>`;
+  };
+  return `<span class="ar">${TRACK.map((p) => mk(p)).join('')}</span><span class="ar">${DIST.map((p) => mk(p)).join('')}</span><span class="ar">${POS.map((p, k) => mk(p, k)).join('')}</span>`;
+}
 
 function commit() {
   history.replaceState(null, '', '#' + slots.map((s) => (s ? `${s.card.id}.${s.style}` : '-')).join('_'));
@@ -119,19 +145,15 @@ function slotEl(i, [name, dist, track]) {
   if (!s) {
     div.innerHTML = '<button class="drop" type="button">Drop or tap to place a trainee</button>';
   } else {
-    const c = s.card, g = [[track ? 'Dirt track' : 'Turf track', c.apt[track]]];
-    if (dist !== null) g.push([name + ' distance', c.apt[dist]]);
-    g.push([STYLES[s.style], c.apt[6 + s.style]]);
+    const c = s.card;
     div.draggable = true;
-    div.innerHTML = `${img(c)}<div class="info"><b>${esc(c.name)}</b> <span class="mute">${esc(c.title)}</span>
-      <div class="chips">${g.map(chip).join('')}</div></div>
-      <select aria-label="Running style for ${esc(c.name)}">${STYLES.map((n, k) => `<option value="${k}" ${k === s.style ? 'selected' : ''}>${n}</option>`).join('')}</select>
-      <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button>`;
-    div.querySelector('select').onchange = (e) => { slots[i].style = +e.target.value; commit(); };
+    div.innerHTML = `<div class="head">${img(c)}<div class="info"><b>${esc(c.name)}</b><br><span class="mute">${esc(c.title)}</span></div>
+      <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button></div>${aptGrid(c, { track, dist, style: s.style })}`;
     div.querySelector('.x').onclick = (e) => { e.stopPropagation(); slots[i] = null; commit(); };
+    div.querySelectorAll('.pos').forEach((b) => { b.onclick = () => { slots[i].style = +b.dataset.k; commit(); }; });
   }
   div.addEventListener('click', (e) => {
-    if (e.target.closest('select,.x')) return;
+    if (e.target.closest('.pos,.x')) return;
     if (selected) place(i, byId.get(selected)); else if (!s) say('Pick a trainee from the list first, then tap a slot.');
   });
   div.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', 's' + i));
@@ -162,8 +184,7 @@ function renderList() {
     && (fit === 'all' || fits(c, CATS[+fit])));
   $('count').textContent = `(${items.length})`;
   $('list').innerHTML = items.map((c) => `<button type="button" class="card${selected === c.id ? ' sel' : ''}" draggable="true" data-id="${c.id}">${img(c)}
-    <span><b>${esc(c.name)}</b> <span class="mute">${esc(c.title)}</span><br>
-    <span class="apt">Sprint ${c.apt[2]} · Mile ${c.apt[3]} · Medium ${c.apt[4]} · Long ${c.apt[5]} · Dirt ${c.apt[1]}</span></span></button>`).join('')
+    <span class="cinfo"><b>${esc(c.name)}</b> <span class="mute">${esc(c.title)}</span>${aptGrid(c)}</span></button>`).join('')
     || '<p class="meta">No trainees match.</p>';
 }
 function render() { renderTeams(); renderList(); }
