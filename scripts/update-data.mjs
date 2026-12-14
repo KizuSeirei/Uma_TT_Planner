@@ -5,9 +5,6 @@ import { writeFile, mkdir } from 'node:fs/promises';
 const BASE = 'https://gametora.com';
 // Put your repository address here so GameTora can see who is fetching.
 const HEADERS = { 'User-Agent': 'uma-team-trials-planner (https://github.com/KizuSeirei/Uma_TT_Planner)' };
-const PATTERN = /\/data\/umamusume\/character-cards\.[0-9a-f]+\.json/;
-const MAX_SCRIPTS = 40; // never fetch more script files than this
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url) {
   const res = await fetch(url, { headers: HEADERS });
@@ -15,33 +12,13 @@ async function get(url) {
   return res;
 }
 
-// The file name contains a hash that changes with the data, so look up the current one.
+// GameTora lists the current hash of every data file in a small manifest.
+// The data file is then /data/umamusume/character-cards.<hash>.json
 async function findDataUrl() {
-  const html = await (await get(`${BASE}/umamusume/characters`)).text();
-  let m = html.match(PATTERN);
-  if (m) return BASE + m[0];
-
-  const seen = [['page HTML', html]];
-  const srcs = [...new Set([...html.matchAll(/\/_next\/static\/[^"']+\.js/g)].map((x) => x[0]))].slice(0, MAX_SCRIPTS);
-  for (const src of srcs) {
-    await sleep(500); // be gentle with the server
-    const js = await (await get(BASE + src)).text();
-    seen.push([src, js]);
-    m = js.match(PATTERN);
-    if (m) return BASE + m[0];
-  }
-
-  // Not found: print clues showing how the site refers to the file.
-  console.log(`Checked the page and ${srcs.length} script files without a full match.`);
-  let shown = 0;
-  for (const [where, text] of seen) {
-    for (const hit of text.matchAll(/.{0,100}character-cards.{0,150}/g)) {
-      if (shown++ < 10) console.log(`[${where}] ${hit[0]}`);
-    }
-  }
-  console.log('Mentions of character-cards found:', shown);
-  console.log('JSON-like paths in the page:', [...new Set(html.match(/\/[\w\/.-]*\.json/g) || [])].slice(0, 30));
-  throw new Error('Could not find the character-cards file address.');
+  const manifest = await (await get(`${BASE}/data/manifests/umamusume.json`)).json();
+  const hash = manifest['character-cards'];
+  if (!hash) throw new Error('The manifest has no entry for "character-cards".');
+  return `${BASE}/data/umamusume/character-cards.${hash}.json`;
 }
 
 const url = await findDataUrl();
