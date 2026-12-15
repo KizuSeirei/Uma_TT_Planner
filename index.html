@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,10 +28,11 @@
 </script>
 <script>
 // Light/dark, set before the page draws so there's no flash: the choice made with the footer button
-// (saved in this browser), otherwise the system setting. The rest of the script is in app.js.
+// (saved in this browser), otherwise the system setting, and dark if the system doesn't say
+// (or scripts are off: see data-theme above). The rest of the script is in app.js.
 (function () {
   let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
-  document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 })();
 </script>
 <link rel="stylesheet" href="style.css">
