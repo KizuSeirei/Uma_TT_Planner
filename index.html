@@ -8,13 +8,13 @@
 :root{
   color-scheme:light dark;
   --side:340px;
-  --bg:#eef5e6;--stripe:#e6f0dc;--card:#fff;--card2:#f7faf3;--ink:#3d3a35;--mute:#7b776f;--line:#dde6d3;
+  --bg:#eef5e6;--stripe:#e6f0dc;--card:#fff;--card2:#f7faf3;--ink:#3d3a35;--mute:#7b776f;--line:#dde6d3;--tipline:#c9d6bb;--evo:#c42a78;
   --accent:#5fb31f;--accent-ink:#fff;--accent-soft:#e7f5d9;
   --low:#d64d3a;--lowbg:#fde8e3;--shadow:0 2px 0 rgba(60,90,30,.08),0 4px 14px rgba(60,90,30,.08);
   --sprint:#f08a2c;--mile:#4fb34a;--medium:#3a9be0;--long:#9a5fd6;--dirt:#b07d4b;
 }
 @media(prefers-color-scheme:dark){:root{
-  --bg:#16191f;--stripe:#181c23;--card:#21252d;--card2:#1a1e25;--ink:#e9ecf1;--mute:#9aa3b0;--line:#323844;
+  --bg:#16191f;--stripe:#181c23;--card:#21252d;--card2:#1a1e25;--ink:#e9ecf1;--mute:#9aa3b0;--line:#323844;--tipline:#4a5361;--evo:#ff9fcd;
   --accent:#8cb8ff;--accent-ink:#101826;--accent-soft:#243149;
   --low:#ff8f7a;--lowbg:#4a2620;--shadow:0 2px 10px rgba(0,0,0,.35);
 }}
@@ -100,6 +100,17 @@ h1 span{color:var(--accent)}
 .ap.use{border:2px solid var(--accent);color:var(--ink);font-weight:700;padding:0 0 1px}
 .ap.use.low{border-color:var(--low);background:var(--lowbg);color:var(--low)}
 .pos{cursor:pointer}
+/* Our own tooltip: shows instantly on hover, and on tap on phones (the browser's own one waits about a second) */
+#tip{position:fixed;z-index:10;max-width:280px;padding:6px 9px;border-radius:10px;background:var(--card);border:2px solid var(--tipline);color:var(--ink);font-size:.78rem;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .08s}
+#tip.on{opacity:1;pointer-events:auto} /* can be hovered, so its links can be clicked */
+#tip b{font-weight:700}
+#tip a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--tipline);text-underline-offset:2px}
+#tip a:hover{text-decoration-color:currentColor}
+#tip .evo{color:var(--evo);font-weight:700}
+#tip a.evo{text-decoration-color:color-mix(in srgb,var(--evo) 45%,transparent)}
+#tip a.evo:hover{text-decoration-color:var(--evo)}
+.info .name a{color:inherit;text-decoration:none}
+.info .name a:hover{text-decoration:underline}
 /* ---- Skills: unique on top, the 2 gold skills below; crossed out in red if they can't activate in this slot ---- */
 .sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}
 .skill{font-size:.68rem;font-weight:700;line-height:1.55;padding:0 7px;border-radius:6px;border:1px solid rgba(90,60,40,.18);color:#7a4218;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
@@ -166,7 +177,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const say = (t, warn) => { $('msg').textContent = t; $('msg').className = warn ? 'warn' : ''; };
 // Images are copied into images/ by scripts/update-data.mjs.
 const img = (c) => `<img class="pic" src="images/portraits/${c.id}.png" alt="" width="52" height="52" loading="lazy" onerror="this.style.visibility='hidden'">`;
-const grade = (v) => `<img src="images/grades/${v}.png" alt="${v}" title="${v}" width="17" height="17">`;
+const grade = (v) => `<img src="images/grades/${v}.png" alt="${v}" width="17" height="17">`;
 let cards = [], byId = new Map(), skills = {};
 let slots = Array(CATS.length * PER).fill(null); // each: { card, style }
 let selected = null, query = '';
@@ -183,7 +194,7 @@ function aptGrid(c, ctx) {
     const cls = 'ap' + (use ? ' use' + (bad ? ' low' : '') : '');
     const inner = `<span>${label}</span>${grade(v)}`;
     return isPos
-      ? `<button type="button" class="${cls} pos" data-k="${k}" title="${STYLES[k]}" aria-label="${STYLES[k]}, ${v}" aria-pressed="${k === ctx.style}">${inner}</button>`
+      ? `<button type="button" class="${cls} pos" data-k="${k}" aria-label="${STYLES[k]}, ${v}" aria-pressed="${k === ctx.style}">${inner}</button>`
       : `<span class="${cls}">${inner}</span>`;
   };
   return `<span class="apt"><span class="ar">${TRACK.map((p) => mk(p)).join("")}</span><span class="ar">${DIST.map((p) => mk(p)).join("")}</span><span class="ar">${POS.map((p, k) => mk(p, k)).join("")}</span></span>`;
@@ -266,9 +277,11 @@ function skillWorks(req, style, dist, track) {
   const v = { s: style + 1, d: dist - 1, t: track + 1 }; // our indexes -> GameTora's numbers
   return req.some((alt) => Object.entries(alt).every(([k, n]) => (k.endsWith('!') ? v[k[0]] !== n : v[k] === n)));
 }
+// Ends a sentence after a skill name, without a second mark when the name already ends in ! ? or .
+const stop = (t) => (/[!?.]$/.test(t) ? '' : '.');
 const REQ_NAMES = { s: STYLES, d: DIST.map((p) => p[0]), t: TRACK.map((p) => p[0]) };
-const needText = (req) => req.map((alt) => Object.entries(alt)
-  .map(([k, n]) => (k.endsWith('!') ? 'not ' : '') + REQ_NAMES[k[0]][n - 1]).join(' + ')).join(' or ');
+const needText = (req) => [...new Set(req.map((alt) => Object.entries(alt)
+  .map(([k, n]) => (k.endsWith('!') ? 'not ' : '') + REQ_NAMES[k[0]][n - 1]).join(' + ')))].join(' or ');
 // A card's unique skill, then its gold skills, each gold one with its evolved (pink) version.
 const cardSkills = (c) => [
   ...(c.unique || []).map((id) => skills[id]),
@@ -277,15 +290,20 @@ const cardSkills = (c) => [
 // ok: works as is. fix: only works once evolved. off: won't work here either way.
 const skillState = (k, style, dist, track) => (skillWorks(k.req, style, dist, track) ? 'ok'
   : k.evo && skillWorks(k.evo.req, style, dist, track) ? 'fix' : 'off');
+// A skill's name in a tooltip, linked to GameTora's condition viewer (GameTora has no page per skill).
+const skillName = (k, cls = '') => `<a class="${cls}" href="https://gametora.com/umamusume/skill-condition-viewer?skill=${encodeURIComponent(k.id)}" target="_blank" rel="noopener">${esc(k.name)}</a>`;
+const charUrl = (c) => `https://gametora.com/umamusume/characters/${encodeURIComponent(c.slug)}`;
+const charLink = (c) => `<a href="${charUrl(c)}" target="_blank" rel="noopener">${esc(c.name)}</a>`;
 function skillRow(c, { style, dist, track }) {
   return `<div class="sk">${cardSkills(c).map((k) => {
     const st = skillState(k, style, dist, track), kind = k.kind === 'gold' ? 'Gold skill' : 'Unique skill';
-    let tip = `${k.name} (${kind})`;
-    if (st === 'fix') tip = `${k.evo.name} (evolved from ${k.name}) - works here once evolved. As is, ${k.name} needs ${needText(k.req)}.`;
-    else if (st === 'off') tip += ` - won't activate here, needs ${needText(k.req)}. Evolves into ${k.evo ? k.evo.name : '-'}.`;
-    else if (k.evo) tip += `. Evolves into ${k.evo.name}.`;
+    const nm = skillName(k), ev = k.evo && skillName(k.evo, 'evo'), need = k.req ? esc(needText(k.req)) : '';
+    let tip = `${nm} (${kind})`;
+    if (st === 'fix') tip = `${ev} (evolved from ${nm}) - works here once evolved. As is, ${nm} needs ${need}.`;
+    else if (st === 'off') tip += ` - won't activate here, needs ${need}.` + (ev ? ` Evolves into ${ev}${stop(k.evo.name)}` : ''); // unique skills don't evolve
+    else if (ev) tip += `. Evolves into ${ev}${stop(k.evo.name)}`;
     const shown = st === 'fix' ? k.evo.name : k.name; // suggest the evolved skill by its own name
-    return `<span class="skill ${k.kind}${st === 'ok' ? '' : ' ' + st}" title="${esc(tip)}">${esc(shown)}</span>`;
+    return `<span class="skill ${k.kind}${st === 'ok' ? '' : ' ' + st}" data-tip="${esc(tip)}">${esc(shown)}</span>`;
   }).join('')}</div>`;
 }
 function problems(i, dist, track) {
@@ -314,7 +332,7 @@ function renderIssues() {
       const { weak, dead, fix } = problems(i, dist, track), c = slots[i].card;
       if (weak.length) lines.push(`<b>${team}:</b> ${esc(c.name)} has ${list(weak.map(([l, gr]) => `${gr} in ${l}`))}. Raising ${weak.length > 1 ? 'these aptitudes' : 'this aptitude'} is recommended.`);
       if (dead.length) lines.push(`<b>${team}:</b> ${esc(c.name)}'s ${list(dead.map((k) => `${esc(k.name)} (needs ${esc(needText(k.req))})`))} won't activate here.`);
-      fix.forEach((k) => lines.push(`<b>${team}:</b> ${esc(c.name)}'s ${esc(k.name)} (needs ${esc(needText(k.req))}) only activates here once evolved into <i>${esc(k.evo.name)}</i>.`));
+      fix.forEach((k) => lines.push(`<b>${team}:</b> ${esc(c.name)}'s ${esc(k.name)} (needs ${esc(needText(k.req))}) only activates here once evolved into <i>${esc(k.evo.name)}</i>${stop(k.evo.name)}`));
     });
     STYLES.forEach((style, k) => {
       const same = idx.filter((i) => slots[i].style === k);
@@ -329,13 +347,12 @@ function slotEl(i, [, dist, track]) {
   const s = slots[i], div = document.createElement('div');
   const pr = s ? problems(i, dist, track) : null, issues = pr ? tips(pr) : [];
   div.className = 'slot ' + (s ? 'filled' : 'empty') + (issues.length ? ' bad' : '');
-  if (issues.length) div.title = issues.join('\n');
   if (!s) {
     div.innerHTML = '<button class="drop" type="button"><b>+</b>Add trainee</button>';
   } else {
     const c = s.card;
     div.draggable = true;
-    div.innerHTML = `<div class="head">${img(c)}<div class="info" title="${esc(c.name)} ${esc(c.title)}"><div class="name">${esc(c.name)}</div><div class="title">${esc(c.title)}</div></div>
+    div.innerHTML = `<div class="head">${img(c)}<div class="info" data-tip="${esc(charLink(c) + ' ' + esc(c.title))}" data-tip-cut><div class="name">${charLink(c)}</div><div class="title">${esc(c.title)}</div></div>
       <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button></div>${aptGrid(c, { track, dist, style: s.style, dup: pr.mates.length > 0 })}${skillRow(c, { track, dist, style: s.style })}`;
     div.querySelector('.x').onclick = (e) => { e.stopPropagation(); slots[i] = null; commit(); };
     div.querySelectorAll('.pos').forEach((b) => { b.onclick = () => { slots[i].style = +b.dataset.k; commit(); }; });
@@ -375,7 +392,7 @@ function renderList() {
     <span class="cinfo"><span class="name">${esc(c.name)}</span><span class="title">${esc(c.title)}</span>${aptGrid(c)}</span></button>`).join('')
     || '<p class="empty-list">No trainees match.</p>';
 }
-function render() { renderIssues(); renderTeams(); renderList(); }
+function render() { hideTip(); renderIssues(); renderTeams(); renderList(); }
 
 $('list').addEventListener('click', (e) => {
   const b = e.target.closest('.card'); if (!b) return;
@@ -400,13 +417,44 @@ renderChips();
 $('clear').addEventListener('click', () => { slots = slots.map(() => null); select(null); commit(); });
 window.addEventListener('hashchange', () => { load(); render(); });
 
+// Tooltips: any element with data-tip. data-tip-cut = only when its text is cut off with "…".
+const tipEl = document.createElement('div');
+tipEl.id = 'tip'; tipEl.setAttribute('role', 'tooltip'); document.body.appendChild(tipEl);
+let tipFor = null, tipTimer = 0;
+function hideTip() { clearTimeout(tipTimer); tipFor = null; tipEl.classList.remove('on'); }
+function showTip(el) {
+  clearTimeout(tipTimer);
+  if (el.hasAttribute('data-tip-cut') && ![...el.children].some((c) => c.scrollWidth > c.clientWidth)) { hideTip(); return; }
+  tipFor = el; tipEl.innerHTML = el.dataset.tip; tipEl.classList.add('on'); // data-tip is HTML we build ourselves
+  const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
+  const x = Math.max(6, Math.min(r.left + r.width / 2 - t.width / 2, innerWidth - t.width - 6));
+  const y = r.top - t.height - 6 < 6 ? r.bottom + 6 : r.top - t.height - 6; // above, or below if no room
+  tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
+}
+// Leaving the element gives a moment to move onto the tooltip; it stays open while the mouse is on it.
+// While one is open, passing over another chip (e.g. the unique skill on the way up) waits a moment before switching.
+const later = (fn) => { clearTimeout(tipTimer); tipTimer = setTimeout(fn, 250); };
+const tipTarget = (e) => {
+  if (tipEl.contains(e.target)) { clearTimeout(tipTimer); return; } // on the tooltip itself: keep it (and let links work)
+  const el = e.target.closest && e.target.closest('[data-tip]');
+  const now = e.type !== 'mouseover' || !tipFor; // clicks, keyboard and a first hover act at once
+  if (!el || !el.isConnected) (e.type === 'click' ? hideTip() : tipFor && later(hideTip)); // (a click may have just redrawn the slot)
+  else if (el === tipFor) clearTimeout(tipTimer);
+  else if (now) showTip(el);
+  else later(() => showTip(el));
+};
+document.addEventListener('mouseover', tipTarget);
+document.addEventListener('focusin', tipTarget);
+document.addEventListener('click', tipTarget); // phones: tap a chip to see its tooltip, tap elsewhere to close
+document.addEventListener('scroll', hideTip, true);
+
 fetch('data/characters.json')
   .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
   .then((d) => {
     cards = d.cards.filter((c) => c.release <= today) // Global releases only
       .sort((a, b) => a.id - b.id); // by game ID: each character's outfits sit together
     byId = new Map(cards.map((c) => [c.id, c]));
-    skills = d.skills || {};
+    skills = Object.fromEntries(Object.entries(d.skills || {}).map(([id, k]) => [id, { ...k, id }]));
     load(); commit(); // also turns an old-style link into the short form
   })
   .catch(() => say('Character data is missing. Run the "Update character data" workflow on GitHub, then pull the new file.', true));

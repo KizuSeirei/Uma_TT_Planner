@@ -4790,20 +4790,7 @@
   "100571": {
    "name": "Lyrical Journey",
    "kind": "unique",
-   "req": [
-    {
-     "d": 3
-    },
-    {
-     "d": 4
-    },
-    {
-     "d": 1
-    },
-    {
-     "d": 2
-    }
-   ]
+   "req": null
   },
   "100581": {
    "name": "I Never Goof Up!",
@@ -4838,20 +4825,7 @@
   "100651": {
    "name": "Hands in the Air Like Ya Don't Care!",
    "kind": "unique",
-   "req": [
-    {
-     "d": 1
-    },
-    {
-     "d": 2
-    },
-    {
-     "d": 3
-    },
-    {
-     "d": 4
-    }
-   ]
+   "req": null
   },
   "100661": {
    "name": "Turbo BLAST!",
@@ -4912,9 +4886,6 @@
    "name": "Shine On, Tomakomai! ☆",
    "kind": "unique",
    "req": [
-    {
-     "t": 2
-    },
     {
      "t": 2
     }
@@ -5043,14 +5014,7 @@
   "110271": {
    "name": "A Warm Cup for You",
    "kind": "unique",
-   "req": [
-    {
-     "d": 3
-    },
-    {
-     "d!": 3
-    }
-   ]
+   "req": null
   },
   "110301": {
    "name": "Every Rose Has Its Fangs",
@@ -5559,9 +5523,6 @@
    "req": [
     {
      "d": 3
-    },
-    {
-     "d": 3
     }
    ]
   },
@@ -5652,9 +5613,6 @@
    "req": [
     {
      "s": 1
-    },
-    {
-     "s": 1
     }
    ]
   },
@@ -5671,9 +5629,6 @@
    "name": "Technician",
    "kind": "gold",
    "req": [
-    {
-     "s": 2
-    },
     {
      "s": 2
     }
@@ -5764,9 +5719,6 @@
    "name": "The Coast Is Clear!",
    "kind": "gold",
    "req": [
-    {
-     "s": 4
-    },
     {
      "s": 4
     }
@@ -6025,9 +5977,6 @@
    "req": [
     {
      "t": 2
-    },
-    {
-     "t": 2
     }
    ]
   },
@@ -6035,9 +5984,6 @@
    "name": "Maestro of the Mud",
    "kind": "gold",
    "req": [
-    {
-     "t": 2
-    },
     {
      "t": 2
     }
@@ -6229,9 +6175,6 @@
    "req": [
     {
      "s": 2
-    },
-    {
-     "s": 2
     }
    ]
   },
@@ -6257,9 +6200,6 @@
    "name": "To the Ends of the Earth",
    "kind": "evo",
    "req": [
-    {
-     "d": 3
-    },
     {
      "d": 3
     }
@@ -6369,9 +6309,6 @@
    "name": "Her Lordship Seeth All",
    "kind": "evo",
    "req": [
-    {
-     "s": 4
-    },
     {
      "s": 4
     }
@@ -6826,9 +6763,6 @@
    "req": [
     {
      "s": 1
-    },
-    {
-     "s": 1
     }
    ]
   },
@@ -6974,9 +6908,6 @@
    "name": "Overclock",
    "kind": "evo",
    "req": [
-    {
-     "s": 1
-    },
     {
      "s": 1
     }
@@ -7420,9 +7351,6 @@
    "name": "Mischevious Maestro",
    "kind": "evo",
    "req": [
-    {
-     "t": 2
-    },
     {
      "t": 2
     }
@@ -8093,9 +8021,6 @@
    "name": "Longmai Pulse",
    "kind": "evo",
    "req": [
-    {
-     "t": 2
-    },
     {
      "t": 2
     }

@@ -83,7 +83,14 @@ if (old && old.source && old.source.cards === source.cards && old.source.skills 
         alts.push(alt);
       }
     }
-    return alts.length ? alts : null;
+    if (!alts.length) return null;
+    // Drop repeats (some skills list the same condition in two groups, e.g. Dirt twice).
+    const unique = [...new Map(alts.map((a) => [JSON.stringify(Object.entries(a).sort()), a])).values()];
+    // If it works for every style, distance and track combination, it has no real limit.
+    const works = (v) => unique.some((a) => Object.entries(a).every(([k, n]) => (k.endsWith('!') ? v[k[0]] !== n : v[k] === n)));
+    let everywhere = true;
+    for (let st = 1; st <= 4; st++) for (let d = 1; d <= 4; d++) for (let t = 1; t <= 2; t++) if (!works({ s: st, d, t })) everywhere = false;
+    return everywhere ? null : unique;
   }
   const skills = {};
   for (const c of cards) {
