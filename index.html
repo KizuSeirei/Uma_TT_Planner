@@ -65,6 +65,11 @@ h1 span{color:var(--accent)}
 .btn:hover{border-color:var(--low);color:var(--low)}
 #msg{min-height:1.6em;margin:6px 0 10px;font-weight:600;color:var(--accent)}
 #msg.warn{color:var(--low)}
+#issues{margin:0 0 14px;padding:10px 14px 10px 16px;border-radius:14px;background:var(--lowbg);border:2px solid var(--low);color:var(--ink)}
+#issues[hidden]{display:none}
+#issues h2{margin:0 0 4px;font-size:.95rem;color:var(--low)}
+#issues ul{margin:0;padding-left:1.1em;display:grid;gap:2px;font-size:.88rem}
+#issues b{color:var(--low)}
 
 #teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:start}
 @media(max-width:1500px){#teams{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
@@ -129,6 +134,7 @@ footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 16px;font-si
       <input id="q" type="search" placeholder="Search by name or outfit" aria-label="Search trainees">
       <div class="chips" role="group" aria-label="Track"><span>Track</span><span id="f-track" style="display:contents"></span></div>
       <div class="chips" role="group" aria-label="Distance"><span>Distance</span><span id="f-dist" style="display:contents"></span></div>
+      <div class="chips" role="group" aria-label="Running style"><span>Style</span><span id="f-style" style="display:contents"></span></div>
       <p class="chips-note">Buttons show trainees with A in that aptitude.</p>
     </div>
   </div>
@@ -136,6 +142,7 @@ footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 16px;font-si
 </aside>
 <main>
   <p id="msg" role="status"></p>
+  <section id="issues" aria-live="polite" hidden></section>
   <div id="teams"></div>
 </main>
 <footer>
@@ -158,7 +165,8 @@ const img = (c) => `<img class="pic" src="images/portraits/${c.id}.png" alt="" w
 const grade = (v) => `<img src="images/grades/${v}.png" alt="${v}" title="${v}" width="20" height="20">`;
 let cards = [], byId = new Map();
 let slots = Array(CATS.length * PER).fill(null); // each: { card, style }
-let selected = null, query = '', fTrack = null, fDist = null; // filters: aptitude index or null
+let selected = null, query = '';
+const filters = { track: null, dist: null, style: null }; // each: aptitude index or null
 const best = (c) => { const a = c.apt.slice(6); return a.indexOf(a.reduce((m, v) => (GR.indexOf(v) > GR.indexOf(m) ? v : m))); };
 const good = (v) => GR.indexOf(v) >= 6;
 
@@ -246,20 +254,41 @@ function place(i, card) {
 }
 function swap(a, b) { if (a === b) return; [slots[a], slots[b]] = [slots[b], slots[a]]; commit(); }
 // What's wrong with a filled slot: used aptitudes below A, and teammates with the same running style.
+// What's wrong with a filled slot: used aptitudes below A, and teammates with the same running style.
 function problems(i, dist, track) {
-  const s = slots[i], out = [];
+  const s = slots[i];
   const weak = [[track, TRACK], [dist, DIST], [6 + s.style, POS]]
     .filter(([idx]) => !good(s.card.apt[idx]))
-    .map(([idx, list]) => list.find((p) => p[1] === idx)[0]);
-  if (weak.length) out.push(`Below A: ${weak.join(', ')}`);
+    .map(([idx, list]) => [idx === 6 + s.style ? STYLES[s.style] : list.find((p) => p[1] === idx)[0], s.card.apt[idx]]);
   const start = i - (i % PER);
   const mates = slots.slice(start, start + PER).filter((o, k) => o && start + k !== i && o.style === s.style);
-  if (mates.length) out.push(`Same running style as ${mates.map((o) => o.card.name).join(', ')}`);
-  return out;
+  return { weak, mates };
+}
+const tips = ({ weak, mates }) => [
+  ...(weak.length ? [`Below A: ${weak.map(([l, g]) => `${l} ${g}`).join(', ')}`] : []),
+  ...(mates.length ? [`Same running style as ${mates.map((o) => o.card.name).join(', ')}`] : []),
+];
+const list = (names) => names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+// The panel above the teams: one line per problem, grouped by team.
+function renderIssues() {
+  const lines = [];
+  CATS.forEach(([team, dist, track], g) => {
+    const idx = [...Array(PER)].map((_, k) => g * PER + k).filter((i) => slots[i]);
+    idx.forEach((i) => {
+      const { weak } = problems(i, dist, track), c = slots[i].card;
+      if (weak.length) lines.push(`<b>${team}:</b> ${esc(c.name)} has ${list(weak.map(([l, gr]) => `${gr} in ${l}`))}. Raising ${weak.length > 1 ? 'these aptitudes' : 'this aptitude'} is recommended.`);
+    });
+    STYLES.forEach((style, k) => {
+      const same = idx.filter((i) => slots[i].style === k);
+      if (same.length > 1) lines.push(`<b>${team}:</b> ${list(same.map((i) => esc(slots[i].card.name)))} are ${same.length === 2 ? 'both' : 'all'} ${style}s. Different running styles would give a higher score.`);
+    });
+  });
+  $('issues').hidden = !lines.length;
+  $('issues').innerHTML = lines.length ? `<h2>Check your team</h2><ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>` : '';
 }
 function slotEl(i, [, dist, track]) {
   const s = slots[i], div = document.createElement('div');
-  const issues = s ? problems(i, dist, track) : [];
+  const pr = s ? problems(i, dist, track) : null, issues = pr ? tips(pr) : [];
   div.className = 'slot ' + (s ? 'filled' : 'empty') + (issues.length ? ' bad' : '');
   if (issues.length) div.title = issues.join('\n');
   if (!s) {
@@ -268,7 +297,7 @@ function slotEl(i, [, dist, track]) {
     const c = s.card;
     div.draggable = true;
     div.innerHTML = `<div class="head">${img(c)}<div class="info" title="${esc(c.name)} ${esc(c.title)}"><div class="name">${esc(c.name)}</div><div class="title">${esc(c.title)}</div></div>
-      <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button></div>${aptGrid(c, { track, dist, style: s.style, dup: issues.some((t) => t.startsWith('Same')) })}`;
+      <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button></div>${aptGrid(c, { track, dist, style: s.style, dup: pr.mates.length > 0 })}`;
     div.querySelector('.x').onclick = (e) => { e.stopPropagation(); slots[i] = null; commit(); };
     div.querySelectorAll('.pos').forEach((b) => { b.onclick = () => { slots[i].style = +b.dataset.k; commit(); }; });
   }
@@ -301,13 +330,13 @@ function renderList() {
   const used = new Set(slots.filter(Boolean).map((s) => s.card.char)), q = query.toLowerCase();
   const items = cards.filter((c) => !used.has(c.char)
     && (!q || `${c.name} ${c.title}`.toLowerCase().includes(q))
-    && (fTrack === null || good(c.apt[fTrack])) && (fDist === null || good(c.apt[fDist])));
+    && Object.values(filters).every((idx) => idx === null || good(c.apt[idx])));
   $('count').textContent = items.length;
   $('list').innerHTML = items.map((c) => `<button type="button" class="card${selected === c.id ? ' sel' : ''}" draggable="true" data-id="${c.id}">${img(c)}
     <span class="cinfo"><span class="name">${esc(c.name)}</span><span class="title">${esc(c.title)}</span>${aptGrid(c)}</span></button>`).join('')
     || '<p class="empty-list">No trainees match.</p>';
 }
-function render() { renderTeams(); renderList(); }
+function render() { renderIssues(); renderTeams(); renderList(); }
 
 $('list').addEventListener('click', (e) => {
   const b = e.target.closest('.card'); if (!b) return;
@@ -317,14 +346,17 @@ $('list').addEventListener('dragstart', (e) => {
   const b = e.target.closest('.card'); if (b) e.dataTransfer.setData('text/plain', 'c' + b.dataset.id);
 });
 $('q').addEventListener('input', (e) => { query = e.target.value; renderList(); });
-// Filter buttons: one choice per row; tap again to clear it.
+// Filter buttons: one choice per row; tap again to clear it. Rows combine.
+const ROWS = [['f-track', TRACK, 'track'], ['f-dist', DIST, 'dist'], ['f-style', POS, 'style']];
 function renderChips() {
-  const row = (list, cur) => list.map(([label, idx]) => `<button type="button" class="chip" data-i="${idx}" aria-pressed="${idx === cur}">${label}</button>`).join('');
-  $('f-track').innerHTML = row(TRACK, fTrack);
-  $('f-dist').innerHTML = row(DIST, fDist);
+  ROWS.forEach(([id, list, key]) => {
+    $(id).innerHTML = list.map(([label, idx]) => `<button type="button" class="chip" data-i="${idx}" aria-pressed="${idx === filters[key]}">${label}</button>`).join('');
+  });
 }
-$('f-track').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; fTrack = fTrack === +b.dataset.i ? null : +b.dataset.i; renderChips(); renderList(); });
-$('f-dist').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; fDist = fDist === +b.dataset.i ? null : +b.dataset.i; renderChips(); renderList(); });
+ROWS.forEach(([id, , key]) => $(id).addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filters[key] = filters[key] === +b.dataset.i ? null : +b.dataset.i; renderChips(); renderList();
+}));
 renderChips();
 $('clear').addEventListener('click', () => { slots = slots.map(() => null); select(null); commit(); });
 window.addEventListener('hashchange', () => { load(); render(); });
