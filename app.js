@@ -11,7 +11,20 @@ const STYLES = ['Front Runner', 'Pace Chaser', 'Late Surger', 'End Closer'];
 const today = new Date().toISOString().slice(0, 10);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const say = (t, warn) => { $('msg').textContent = t; $('msg').className = warn ? 'warn' : ''; };
+// The status line above the teams. Warnings (red) go away after a few seconds, or after the next click or tap anywhere.
+// Cleared only after that click has been handled: clearing it first would move the page up under the pointer
+// (e.g. away from the × you were clicking). A warning that same click shows is kept.
+let sayTimer = 0, sayCount = 0;
+function say(t, warn) {
+  clearTimeout(sayTimer); sayCount++;
+  $('msg').textContent = t; $('msg').className = warn ? 'warn' : '';
+  if (warn && t) sayTimer = setTimeout(() => say(''), 4000);
+}
+document.addEventListener('click', () => {
+  if ($('msg').className !== 'warn') return;
+  const before = sayCount;
+  setTimeout(() => { if (sayCount === before) say(''); }); // runs after the click: only if it didn't say something new
+}, true);
 const list = (names) => names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
 let cards = [], byId = new Map(), skills = {};
@@ -127,8 +140,15 @@ const needText = (req) => [...new Set(req.map((alt) => Object.entries(alt)
 // Ends a sentence after a skill name, without a second mark when the name already ends in ! ? or .
 const stop = (t) => (/[!?.]$/.test(t) ? '' : '.');
 // A card's unique skill, then its gold skills, each gold one with its evolved (pink) version.
+// Cards that start at 1-2 stars list two unique skills: the one they start with, and the stronger one it becomes
+// at 3 stars (higher ID, e.g. Gold Ship's Warning Shot! -> Anchors Aweigh!). Team Trials teams are normally uncapped,
+// so the 3-star one is shown and the earlier one is named in its tooltip.
+const uniqueSkill = (c) => {
+  const ids = [...(c.unique || [])].sort((a, b) => a - b), top = skills[ids[ids.length - 1]];
+  return top ? [{ ...top, early: ids.length > 1 ? skills[ids[0]] : null }] : [];
+};
 const cardSkills = (c) => [
-  ...(c.unique || []).map((id) => skills[id]),
+  ...uniqueSkill(c),
   ...(c.gold || []).map((id, n) => skills[id] && { ...skills[id], evo: skills[(c.evo || [])[n]] || null }),
 ].filter(Boolean);
 // ok: works as is. fix: only works once evolved. off: won't work here either way.
@@ -206,6 +226,7 @@ function skillRow(c, { style, dist, track }) {
     if (st === 'fix') tip = `${ev} (evolved from ${nm}) - works here once evolved. As is, ${nm} needs ${need}.`;
     else if (st === 'off') tip += ` - won't activate here, needs ${need}.` + (ev ? ` Evolves into ${ev}${stop(k.evo.name)}` : ''); // unique skills don't evolve
     else if (ev) tip += `. Evolves into ${ev}${stop(k.evo.name)}`;
+    if (k.early) tip += `${st === 'ok' ? '.' : ''} At 1-2 stars it's ${skillName(k.early)}${stop(k.early.name)}`;
     const shown = st === 'fix' ? k.evo.name : k.name; // suggest the evolved skill by its own name
     return `<span class="skill ${k.kind}${st === 'ok' ? '' : ' ' + st}" data-tip="${esc(tip)}">${esc(shown)}</span>`;
   }).join('')}</div>`;
