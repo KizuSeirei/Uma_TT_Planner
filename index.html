@@ -87,7 +87,7 @@ h1 span{color:var(--accent)}
 .slot.filled{cursor:grab}
 .head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .info{flex:1;min-width:0}
-.info .name,.info .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .name,.info .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px;margin-bottom:-2px}
 .x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);line-height:1;font-size:.85rem;padding:0}
 .x:hover{border-color:var(--low);color:var(--low)}
 
@@ -95,7 +95,7 @@ h1 span{color:var(--accent)}
 .apt{display:grid;gap:3px}
 .ar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .ap{display:flex;flex-direction:column;align-items:center;gap:0;padding:1px 1px 2px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:.62rem;line-height:1.1;color:var(--mute);min-width:0}
-.ap span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:2px;margin-bottom:-2px} /* room for g/y tails without changing the layout */
 .ap img{width:17px;height:17px;flex:none}
 .ap.use{border:2px solid var(--accent);color:var(--ink);font-weight:700;padding:0 0 1px}
 .ap.use.low{border-color:var(--low);background:var(--lowbg);color:var(--low)}
