@@ -371,6 +371,62 @@ document.addEventListener('click', tipTarget); // phones: tap a chip to see its 
 document.addEventListener('scroll', hideTip, true);
 document.documentElement.addEventListener('mouseleave', hideTip); // mouse left the window
 
+// ---- Save the team as a picture ----
+// Drawn from the page's own HTML and style.css, no outside code: the teams are copied into an SVG (inside a
+// <foreignObject>), which the browser then draws onto a canvas. An SVG drawn as a picture can't load files,
+// so the portraits and grade icons are put inside it as data.
+const SHOT_W = 1560; // wide enough for the 5-column desktop layout, whatever the device
+const asData = (url) => fetch(url).then((r) => r.blob()).then((b) => new Promise((ok, no) => {
+  const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b);
+}));
+async function teamPicture() {
+  const box = document.createElement('div');
+  box.className = 'shot';
+  box.innerHTML = `<div class="shot-head"><h1>Team Trials <span>Planner</span></h1><span>kizuseirei.github.io/Uma_TT_Planner</span></div>
+    ${$('teams').outerHTML}<div class="shot-foot">Character data from GameTora · Umamusume: Pretty Derby is © Cygames, Inc.</div>`;
+  box.querySelectorAll('.x').forEach((b) => b.remove());
+  box.querySelector('#teams').style.gridTemplateColumns = 'repeat(5,minmax(0,1fr))';
+  const imgs = [...box.querySelectorAll('img')], data = new Map();
+  imgs.forEach((im) => { const u = im.getAttribute('src'); if (!data.has(u)) data.set(u, asData(u)); });
+  for (const im of imgs) { im.src = await data.get(im.getAttribute('src')); im.removeAttribute('loading'); im.removeAttribute('onerror'); }
+  // Measure it in the page (off screen) at the picture's width
+  box.style.cssText = `position:absolute;left:${-2 * SHOT_W}px;top:0;width:${SHOT_W}px`;
+  document.body.appendChild(box);
+  const h = Math.ceil(box.getBoundingClientRect().height);
+  box.remove(); box.style.cssText = '';
+  const style = document.createElement('style');
+  style.textContent = await fetch('style.css').then((r) => r.text());
+  box.prepend(style);
+  // In the SVG, its <svg> element is the ":root" the colours hang on, so the theme goes there.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SHOT_W}" height="${h}" data-theme="${document.documentElement.dataset.theme}">`
+    + `<foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(box)}</foreignObject></svg>`;
+  const pic = new Image();
+  pic.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await pic.decode();
+  const scale = 2, cv = document.createElement('canvas'); // twice the size, so it stays sharp when zoomed
+  cv.width = SHOT_W * scale; cv.height = h * scale;
+  const ctx = cv.getContext('2d'); ctx.scale(scale, scale); ctx.drawImage(pic, 0, 0);
+  return new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no()), 'image/png'));
+}
+// Phones: the share sheet (send it on, or save to photos). Computers, or if sharing isn't possible: a download.
+$('snap').addEventListener('click', async () => {
+  if (!slots.some(Boolean)) { say('Add some trainees first, then save the picture.', true); return; }
+  $('snap').disabled = true;
+  try {
+    const blob = await teamPicture(), file = new File([blob], 'team-trials.png', { type: 'image/png' });
+    let shared = false;
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); shared = true; } catch (e) { shared = e.name === 'AbortError'; } // closed by the user: fine
+    }
+    if (!shared) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+  } catch (e) { say("Sorry, this browser couldn't make the picture.", true); }
+  $('snap').disabled = false;
+});
+
 // ---- Start: load the character data, then the team (from the link, or else the one saved here) ----
 fetch('data/characters.json')
   .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
