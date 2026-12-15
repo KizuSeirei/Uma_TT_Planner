@@ -1,0 +1,165 @@
+/* Uma TT Planner - styles. Sections: colours, basics, trainee list, top of the main area,
+   teams and slots, aptitude grid, skills, tooltip, footer, phones. */
+
+/* ---- Colours (light; dark below). The theme is set on <html data-theme> by the script in index.html ---- */
+:root{
+  color-scheme:light;
+  --side:340px;
+  --bg:#eef5e6;--stripe:#e6f0dc;--card:#fff;--card2:#f7faf3;--ink:#3d3a35;--mute:#7b776f;--line:#dde6d3;--tipline:#c9d6bb;--evo:#c42a78;
+  --accent:#5fb31f;--accent-ink:#fff;--accent-soft:#e7f5d9;
+  --low:#d64d3a;--lowbg:#fde8e3;--shadow:0 2px 0 rgba(60,90,30,.08),0 4px 14px rgba(60,90,30,.08);
+  --hb:#63c405; /* team headers, sampled from the game */
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#16191f;--stripe:#181c23;--card:#21252d;--card2:#1a1e25;--ink:#e9ecf1;--mute:#9aa3b0;--line:#323844;--tipline:#4a5361;--evo:#ff9fcd;
+  --accent:#8cb8ff;--accent-ink:#101826;--accent-soft:#243149;
+  --hb:#3d6cc7;
+  --low:#ff8f7a;--lowbg:#4a2620;--shadow:0 2px 10px rgba(0,0,0,.35);
+}
+
+/* ---- Basics ---- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:15px/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--bg) repeating-linear-gradient(135deg,transparent 0 22px,var(--stripe) 22px 44px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+img{display:block}
+h1{margin:0;font-size:1.35rem;letter-spacing:.01em}
+h1 span{color:var(--accent)}
+.btn{border-radius:999px;padding:6px 14px;font-size:.85rem;white-space:nowrap;font-weight:700;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:2px solid var(--line)}
+.btn:hover{border-color:var(--low);color:var(--low)}
+.linkbtn{margin-top:4px;padding:0;border:none;background:none;color:var(--mute);font-size:.8rem;text-decoration:underline}
+.linkbtn:hover{color:var(--ink)}
+
+/* ---- Trainee list: fixed down the left edge ---- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);box-shadow:var(--shadow);z-index:2}
+.side-head{padding:14px 14px 8px;border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.side h2{margin:0 0 6px;font-size:1.05rem}
+.tools{display:grid;gap:6px}
+.tools input{width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:999px;background:var(--card2)}
+.tools input:focus{border-color:var(--accent);outline:none}
+/* Filter rows: a label, then the buttons */
+.chips{display:grid;grid-template-columns:4.2em repeat(4,minmax(0,1fr));gap:5px;align-items:center}
+.chips>span{font-size:.75rem;font-weight:700;color:var(--mute)}
+.chip{padding:5px 2px;border-radius:999px;border:2px solid var(--line);background:var(--card2);font-size:.8rem;font-weight:600;color:var(--mute)}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#f-track .chip{grid-column:span 2}
+/* Count and minimum grade, right on top of the list */
+.listbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;font-size:.8rem;color:var(--mute)}
+.listbar select{margin-left:4px;padding:2px 6px;border:2px solid var(--line);border-radius:8px;background:var(--card2);font-weight:700;color:var(--ink)}
+.count{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700}
+#list{flex:1;overflow:auto;padding:8px 10px 10px;display:grid;gap:8px;align-content:start}
+.card{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:14px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card.sel{border-color:var(--accent);background:var(--accent-soft)}
+.card.used{opacity:.45;filter:grayscale(1);cursor:not-allowed} /* already on the team */
+.card.used:hover{border-color:var(--line)}
+.cinfo{flex:1;min-width:0}
+.empty-list{color:var(--mute);text-align:center;padding:20px}
+
+/* Shared by list cards and slots */
+.pic{width:52px;height:52px;flex:none;border-radius:12px;background:var(--accent-soft);object-fit:cover}
+.name{display:block;font-weight:700;line-height:1.2}
+.title{display:block;color:var(--mute);font-size:.8rem;line-height:1.2;margin-bottom:4px}
+/* Starting rarity (1-3 stars), above the name; outlined in light mode so the gold shows on white */
+.stars{display:block;margin-bottom:1px;font-size:11px;line-height:1;letter-spacing:-1px;color:#ffc531;-webkit-text-stroke:2px #4a2c00;paint-order:stroke fill}
+:root[data-theme=dark] .stars{-webkit-text-stroke:0}
+
+/* ---- Top of the main area: explanation, or the warnings in its place ---- */
+main{margin-left:var(--side);padding:16px 22px 70px}
+.sub{margin:0;color:var(--mute);font-size:.9rem;max-width:60em}
+#issues{margin:0;padding:10px 14px 10px 16px;border-radius:14px;background:var(--lowbg);border:2px solid var(--low);color:var(--ink)}
+#issues h2{margin:0 0 4px;font-size:.95rem;color:var(--low)}
+#issues ul{margin:0;padding-left:1.1em;display:grid;gap:2px;font-size:.88rem}
+#issues b{color:var(--low)}
+#issues li{position:relative;padding-right:24px}
+#issues .dismiss{position:absolute;right:0;top:1px;width:18px;height:18px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--low);font-size:.95rem;line-height:1;opacity:.65}
+#issues .dismiss:hover{opacity:1;background:rgba(0,0,0,.08)}
+#msg{margin:0;line-height:1.4;font-weight:600;color:var(--accent)}
+#msg.warn{color:var(--low)}
+#msg:not(:empty){margin-top:6px} /* takes no room when there's nothing to say */
+
+/* ---- Teams ---- */
+#teams{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
+@media(max-width:1500px){#teams{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}}
+.team{background:var(--card);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.team h2{position:relative;isolation:isolate;overflow:hidden;margin:0 0 8px;padding:7px 14px;font-size:1.1rem;font-weight:800;text-align:center;color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.18);background:var(--hb)}
+/* Two see-through bands that cross on the right, like the game's headers; where they overlap it's lighter */
+.team h2::before,.team h2::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:-32px;width:58px;background:rgba(255,255,255,.12)}
+.team h2::before{transform:skewX(-38deg)}
+.team h2::after{right:-36px;transform:skewX(30deg);background:rgba(255,255,255,.05)} /* the band on top: fainter, and a bit further right */
+.slots{padding:0 8px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+
+/* ---- Slots (empty and filled are the same height, so nothing jumps) ---- */
+.slot{position:relative;min-width:0;min-height:227px;display:flex;flex-direction:column;border-radius:14px;background:var(--card2);border:2px solid var(--line);padding:8px;transition:border-color .15s,background .15s}
+.slot.empty{border-style:dashed;padding:0}
+.slot.bad{border-color:var(--low);box-shadow:0 0 0 1px var(--low)}
+.slot.over,body.placing .slot.empty{border-color:var(--accent);background:var(--accent-soft)}
+.slot.filled{cursor:grab}
+.drop{flex:1;width:100%;border:none;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.85rem}
+.drop b{font-size:1.6rem;line-height:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);color:var(--accent)}
+.head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.info{flex:1;min-width:0}
+.info .name,.info .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px;margin-bottom:-2px} /* room for g/y tails */
+.info .name a{color:inherit;text-decoration:none}
+.info .name a:hover{text-decoration:underline}
+/* Remove button: tucked into the corner so the name keeps its full width */
+.x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);line-height:1;font-size:.85rem;padding:0}
+.x:hover{border-color:var(--low);color:var(--low)}
+
+/* ---- Aptitude grid: track, distances, positions ---- */
+.apt{display:grid;gap:3px}
+.ar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.ap{display:flex;flex-direction:column;align-items:center;gap:0;padding:1px 1px 2px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:.62rem;line-height:1.1;color:var(--mute);min-width:0}
+.ap span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:2px;margin-bottom:-2px} /* room for g/y tails without changing the layout */
+.ap img{width:17px;height:17px;flex:none}
+.ap.use{border:2px solid var(--accent);color:var(--ink);font-weight:700;padding:0 0 1px}
+.ap.use.low{border-color:var(--low);background:var(--lowbg);color:var(--low)}
+.pos{cursor:pointer}
+.pos:hover{border-color:var(--accent)}
+
+/* ---- Skills: unique on top, the 2 gold skills below; crossed out in red if they can't activate in this slot ---- */
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}
+.skill{font-size:.68rem;font-weight:700;line-height:1.55;padding:0 7px;border-radius:6px;border:1px solid rgba(90,60,40,.18);color:#7a4218;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+/* Colours sampled from the game's skill bars */
+.skill.unique{grid-column:1/-1;background:linear-gradient(90deg,#d8fbe7,#c3f3f7,#bde8ff,#bdd8ff,#c6ccff,#dbc3ff,#efbef7,#f7bbef)}
+.skill.gold{background:linear-gradient(90deg,#fff9c2,#ffe890,#ffd76b,#ffc337,#ffaa1a)}
+.skill.fix{background:linear-gradient(90deg,#ffdfea,#ffd3e7,#ffc5e3,#ffaedc,#ffa5d9)} /* shown as the evolved (pink) skill */
+.skill.off{background:var(--lowbg);color:var(--low);border-color:var(--low);text-decoration:line-through;box-shadow:none}
+.sk .skill{background-origin:border-box} /* after the colours: stretch them under the 1px border too, or they repeat as a light line on the right */
+
+/* ---- Tooltip: the page's own, instant on hover and on tap (the browser's waits about a second) ---- */
+#tip{position:fixed;z-index:10;max-width:280px;padding:6px 9px;border-radius:10px;background:var(--card);border:2px solid var(--tipline);color:var(--ink);font-size:.78rem;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .08s}
+#tip.on{opacity:1;pointer-events:auto} /* can be hovered, so its links can be clicked */
+#tip a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--tipline);text-underline-offset:2px}
+#tip a:hover{text-decoration-color:currentColor}
+#tip .evo{color:var(--evo);font-weight:700}
+#tip a.evo{text-decoration-color:color-mix(in srgb,var(--evo) 45%,transparent)}
+#tip a.evo:hover{text-decoration-color:var(--evo)}
+
+/* ---- Footer, pinned to the bottom ---- */
+footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 52px;font-size:.78rem;color:var(--mute);text-align:center;background:var(--card);border-top:1px solid var(--line);z-index:1}
+/* Its three parts, divided by a small dot; each stays in one piece when the line wraps */
+.fpart{display:inline-block}
+.fpart+.fpart::before{content:"";display:inline-block;width:4px;height:4px;margin:0 10px 2px;border-radius:50%;background:var(--mute);opacity:.6;vertical-align:middle}
+/* Light/dark button in the right corner */
+#theme{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid var(--line);background:var(--card2);color:var(--ink)}
+#theme:hover{border-color:var(--accent);color:var(--accent)}
+#theme svg{width:16px;height:16px}
+
+/* ---- Phones and small windows: list on top, then teams ---- */
+@media(max-width:860px){
+  .side{position:static;width:auto;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+  #list{max-height:45vh}
+  main{margin-left:0;padding:12px 12px 90px}
+  footer{left:0}
+  .fpart{display:block}
+  .fpart+.fpart::before{display:none} /* one part per line */
+}
