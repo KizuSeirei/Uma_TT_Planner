@@ -1,7 +1,7 @@
-// Downloads GameTora's character-cards file and saves a trimmed copy to data/characters.json.
+// Downloads GameTora's character-cards and skills files and saves a trimmed copy to data/characters.json.
 // Also copies the images the page needs into images/, fetching only ones not already there.
 // Run with Node 18+:  node scripts/update-data.mjs
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const BASE = 'https://gametora.com';
@@ -14,39 +14,90 @@ async function get(url) {
   return res;
 }
 
-// GameTora lists the current hash of every data file in a small manifest.
-// The data file is then /data/umamusume/character-cards.<hash>.json
-async function findDataUrl() {
-  const manifest = await (await get(`${BASE}/data/manifests/umamusume.json`)).json();
-  const hash = manifest['character-cards'];
-  if (!hash) throw new Error('The manifest has no entry for "character-cards".');
-  return `${BASE}/data/umamusume/character-cards.${hash}.json`;
+// GameTora lists the current hash of every data file in a small manifest; a file's address is
+// /data/umamusume/<name>.<hash>.json. When neither hash has changed since the last run, the
+// data downloads are skipped entirely.
+const manifest = await (await get(`${BASE}/data/manifests/umamusume.json`)).json();
+const source = { cards: manifest['character-cards'], skills: manifest['skills'] };
+if (!source.cards || !source.skills) throw new Error('The manifest has no entry for "character-cards" or "skills".');
+
+const OUT = 'data/characters.json';
+const old = existsSync(OUT) ? JSON.parse(await readFile(OUT, 'utf8')) : null;
+let cards;
+if (old && old.source && old.source.cards === source.cards && old.source.skills === source.skills) {
+  cards = old.cards;
+  console.log('GameTora data unchanged, nothing to download');
+} else {
+  const load = async (name) => {
+    const url = `${BASE}/data/umamusume/${name}.${source[name === 'skills' ? 'skills' : 'cards']}.json`;
+    console.log('Using', url);
+    return (await get(url)).json();
+  };
+  const raw = await load('character-cards');
+  const rawSkills = new Map((await load('skills')).map((k) => [k.id, k]));
+
+  // A card's 2 gold skills are the rare (rarity 2) ones in its awakening list.
+  // Global has its own list for a few cards; otherwise it's the first 4 of the Japanese list.
+  const goldOf = (c) => (c.skills_awakening_en || (c.skills_awakening || []).slice(0, 4))
+    .filter((id) => rawSkills.get(id)?.rarity === 2);
+  // Each gold skill can evolve (in training) into a pink "evolved" skill (rarity 6). The gold skill's
+  // "evo" list says which one, per card; evolved skills not out on Global are marked unreleased "en".
+  const evoOf = (c, goldId) => ((rawSkills.get(goldId)?.evo || []).find((e) => e.card_id === c.card_id)?.evos || [])
+    .find((id) => rawSkills.has(id) && !(rawSkills.get(id).unreleased || []).includes('en')) ?? null;
+
+  // Keep every card that has a Global release date (the page hides ones not out yet).
+  cards = raw
+    .filter((c) => c.release_en)
+    .map((c) => ({
+      id: c.card_id,
+      char: c.char_id,
+      name: c.name_en,
+      title: c.title_en_gl || `[${c.title}]`,
+      rarity: c.rarity,
+      // turf, dirt, sprint, mile, medium, long, front, pace, late, end
+      apt: c.aptitude,
+      release: c.release_en,
+      slug: c.url_name,
+      unique: c.skills_unique,
+      gold: goldOf(c),
+      evo: goldOf(c).map((id) => evoOf(c, id)), // evolved version of each gold skill, same order
+      innate: c.skills_innate,
+    }))
+    .sort((a, b) => a.id - b.id); // by game ID, so each character's outfits sit together
+
+  // For each skill the page shows: its Global name, kind (unique, gold or evo), and where it can activate.
+  // "req" is null when running style, distance and track don't matter. Otherwise it is a list of
+  // alternatives (any one is enough), each with s = running style (1 Front, 2 Pace, 3 Late, 4 End),
+  // d = distance (1 Sprint, 2 Mile, 3 Medium, 4 Long), t = track (1 Turf, 2 Dirt); a key ending in
+  // "!" means "anything but". Other conditions (course, weather, position...) are ignored.
+  const KEYS = { running_style: 's', distance_type: 'd', ground_type: 't' };
+  function requirements(k) {
+    const alts = [];
+    for (const g of k.condition_groups || []) {
+      for (const part of String(g.condition || '').split('@')) {
+        const alt = {};
+        for (const [, key, op, v] of part.matchAll(/(running_style|distance_type|ground_type)(==|!=)(\d+)/g)) {
+          alt[KEYS[key] + (op === '!=' ? '!' : '')] = +v;
+        }
+        if (!Object.keys(alt).length) return null; // one way to activate has no such limits
+        alts.push(alt);
+      }
+    }
+    return alts.length ? alts : null;
+  }
+  const skills = {};
+  for (const c of cards) {
+    for (const id of [...c.unique, ...c.gold, ...c.evo.filter(Boolean)]) {
+      const k = rawSkills.get(id);
+      if (!k || skills[id]) continue;
+      skills[id] = { name: k.name_en || k.enname, kind: k.rarity === 2 ? 'gold' : k.rarity === 6 ? 'evo' : 'unique', req: requirements(k) };
+    }
+  }
+
+  await mkdir('data', { recursive: true });
+  await writeFile(OUT, JSON.stringify({ source, cards, skills }, null, 1) + '\n');
+  console.log(`Saved ${cards.length} cards and ${Object.keys(skills).length} skills`);
 }
-
-const url = await findDataUrl();
-console.log('Using', url);
-const raw = await (await get(url)).json();
-
-// Keep every card that has a Global release date (the page hides ones not out yet).
-const cards = raw
-  .filter((c) => c.release_en)
-  .map((c) => ({
-    id: c.card_id,
-    char: c.char_id,
-    name: c.name_en,
-    title: c.title_en_gl || `[${c.title}]`,
-    rarity: c.rarity,
-    // turf, dirt, sprint, mile, medium, long, front, pace, late, end
-    apt: c.aptitude,
-    release: c.release_en,
-    slug: c.url_name,
-    unique: c.skills_unique,
-    innate: c.skills_innate,
-  }));
-
-await mkdir('data', { recursive: true });
-await writeFile('data/characters.json', JSON.stringify({ cards }, null, 1) + '\n');
-console.log(`Saved ${cards.length} cards`);
 
 // Images: the 8 grade icons (G to S) once, and a 128px portrait for each card the first time it appears.
 // Files already in images/ are skipped, so a normal week makes no image requests at all.

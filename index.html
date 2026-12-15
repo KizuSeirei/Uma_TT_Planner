@@ -42,7 +42,6 @@ img{display:block}
 .chip:hover{border-color:var(--accent);color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 #f-track .chip{grid-column:span 2}
-.chips-note{margin:0;font-size:.72rem;color:var(--mute)}
 #list{flex:1;overflow:auto;padding:10px;display:grid;gap:8px;align-content:start}
 .card{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--accent)}
@@ -54,32 +53,32 @@ img{display:block}
 .empty-list{color:var(--mute);text-align:center;padding:20px}
 
 /* ---- Main area ---- */
-header,main{margin-left:var(--side);padding:0 22px}
-header{padding-top:18px}
-main{padding-bottom:70px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-h1{margin:0;font-size:1.6rem;letter-spacing:.01em}
+main{margin-left:var(--side);padding:16px 22px 70px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.intro{flex:1;min-width:0}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+h1{margin:0;font-size:1.35rem;letter-spacing:.01em}
 h1 span{color:var(--accent)}
-.sub{margin:4px 0 0;color:var(--mute);font-size:.9rem;max-width:60em}
-.btn{border:none;border-radius:999px;padding:9px 20px;font-weight:700;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:2px solid var(--line)}
+.sub{margin:0;color:var(--mute);font-size:.9rem;max-width:60em}
+.btn{border:none;border-radius:999px;padding:6px 14px;font-size:.85rem;white-space:nowrap;font-weight:700;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:2px solid var(--line)}
 .btn:hover{border-color:var(--low);color:var(--low)}
-#msg{min-height:1.6em;margin:6px 0 10px;font-weight:600;color:var(--accent)}
+#msg{min-height:1.6em;margin:6px 0 8px;font-weight:600;color:var(--accent)}
 #msg.warn{color:var(--low)}
-#issues{margin:0 0 14px;padding:10px 14px 10px 16px;border-radius:14px;background:var(--lowbg);border:2px solid var(--low);color:var(--ink)}
+#issues{margin:0;padding:10px 14px 10px 16px;border-radius:14px;background:var(--lowbg);border:2px solid var(--low);color:var(--ink)}
 #issues[hidden]{display:none}
 #issues h2{margin:0 0 4px;font-size:.95rem;color:var(--low)}
 #issues ul{margin:0;padding-left:1.1em;display:grid;gap:2px;font-size:.88rem}
 #issues b{color:var(--low)}
 
-#teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:start}
-@media(max-width:1500px){#teams{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+#teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
+@media(max-width:1500px){#teams{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}}
 .team{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border-top:6px solid var(--c)}
 .team h2{margin:0;padding:10px 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
 .team h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
 .team h2 small{margin-left:auto;color:var(--mute);font-weight:600;font-size:.8rem}
-.slots{padding:0 10px 10px;display:grid;gap:10px}
+.slots{padding:0 8px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 
-.slot{min-height:207px;display:flex;flex-direction:column;border-radius:14px;background:var(--card2);border:2px solid var(--line);padding:8px;transition:border-color .15s,background .15s}
+.slot{position:relative;min-width:0;min-height:227px;display:flex;flex-direction:column;border-radius:14px;background:var(--card2);border:2px solid var(--line);padding:8px;transition:border-color .15s,background .15s}
 .slot.empty{border-style:dashed;padding:0}
 .slot.bad{border-color:var(--low);box-shadow:0 0 0 1px var(--low)}
 .slot.over,body.placing .slot.empty{border-color:var(--accent);background:var(--accent-soft)}
@@ -89,18 +88,26 @@ h1 span{color:var(--accent)}
 .head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .info{flex:1;min-width:0}
 .info .name,.info .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.x{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--mute);line-height:1;font-size:1rem;padding:0}
+.x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);line-height:1;font-size:.85rem;padding:0}
 .x:hover{border-color:var(--low);color:var(--low)}
 
 /* ---- Aptitude grid ---- */
 .apt{display:grid;gap:3px}
 .ar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
-.ap{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 1px 3px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:.62rem;line-height:1.1;color:var(--mute);min-width:0}
+.ap{display:flex;flex-direction:column;align-items:center;gap:0;padding:1px 1px 2px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:.62rem;line-height:1.1;color:var(--mute);min-width:0}
 .ap span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ap img{width:22px;height:22px;flex:none}
-.ap.use{border:2px solid var(--accent);color:var(--ink);font-weight:700;padding:1px 0 2px}
+.ap img{width:17px;height:17px;flex:none}
+.ap.use{border:2px solid var(--accent);color:var(--ink);font-weight:700;padding:0 0 1px}
 .ap.use.low{border-color:var(--low);background:var(--lowbg);color:var(--low)}
 .pos{cursor:pointer}
+/* ---- Skills: unique on top, the 2 gold skills below; crossed out in red if they can't activate in this slot ---- */
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}
+.skill{font-size:.68rem;font-weight:700;line-height:1.55;padding:0 7px;border-radius:6px;border:1px solid rgba(90,60,40,.18);color:#7a4218;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+/* Colours sampled from the game's skill bars */
+.skill.unique{grid-column:1/-1;background:linear-gradient(90deg,#d8fbe7,#c3f3f7,#bde8ff,#bdd8ff,#c6ccff,#dbc3ff,#efbef7,#f7bbef)}
+.skill.gold{background:linear-gradient(90deg,#fff9c2,#ffe890,#ffd76b,#ffc337,#ffaa1a)}
+.skill.fix{background:linear-gradient(90deg,#ffdfea,#ffd3e7,#ffc5e3,#ffaedc,#ffa5d9)} /* shown as the evolved (pink) skill */
+.skill.off{background:var(--lowbg);color:var(--low);border-color:var(--low);text-decoration:line-through;box-shadow:none}
 .pos:hover{border-color:var(--accent)}
 
 /* ---- Footer, pinned ---- */
@@ -110,43 +117,40 @@ footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 16px;font-si
 @media(max-width:860px){
   .side{position:static;width:auto;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
   #list{max-height:45vh}
-  header,main{margin-left:0;padding:0 12px}
-  header{padding:14px 12px 10px}
-  main{padding-top:10px;padding-bottom:90px}
+  main{margin-left:0;padding:12px 12px 90px}
   footer{left:0}
 }
 </style>
 </head>
 <body>
-<header>
-  <div class="top">
-    <div>
-      <h1>Team Trials <span>Planner</span></h1>
-      <p class="sub">Drag a trainee into a slot, or tap one and then tap a slot. Tap a position to set the running style. Outlined cells are the ones that slot uses. A red slot has an aptitude below A, or shares its running style with a teammate. Your team is saved in the page address, so you can share the link.</p>
-    </div>
-    <button id="clear" class="btn" type="button">Clear team</button>
-  </div>
-</header>
 <aside class="side" aria-label="Trainees">
   <div class="side-head">
+    <div class="brand">
+      <h1>Team Trials <span>Planner</span></h1>
+      <button id="clear" class="btn" type="button">Clear team</button>
+    </div>
     <h2>Trainees <span id="count" class="count"></span></h2>
     <div class="tools">
       <input id="q" type="search" placeholder="Search by name or outfit" aria-label="Search trainees">
       <div class="chips" role="group" aria-label="Track"><span>Track</span><span id="f-track" style="display:contents"></span></div>
       <div class="chips" role="group" aria-label="Distance"><span>Distance</span><span id="f-dist" style="display:contents"></span></div>
       <div class="chips" role="group" aria-label="Running style"><span>Style</span><span id="f-style" style="display:contents"></span></div>
-      <p class="chips-note">Buttons show trainees with A in that aptitude.</p>
     </div>
   </div>
   <div id="list"></div>
 </aside>
 <main>
+  <div class="top">
+    <div class="intro">
+      <p class="sub" id="help">Drag a trainee into a slot, or tap one and then tap a slot. Tap a position to set the running style. Outlined cells are the ones that slot uses. A red slot has an aptitude below A, or shares its running style with a teammate. Your team is saved in the page address, so you can share the link.</p>
+      <section id="issues" aria-live="polite" hidden></section>
+    </div>
+  </div>
   <p id="msg" role="status"></p>
-  <section id="issues" aria-live="polite" hidden></section>
   <div id="teams"></div>
 </main>
 <footer>
-  Character data and images from <a href="https://gametora.com/umamusume">GameTora</a>, used with the creator's permission.
+  Character data from <a href="https://gametora.com/umamusume">GameTora</a>, used with the creator's permission.
   Umamusume: Pretty Derby is &copy; Cygames, Inc. This is an unofficial fan project.
 </footer>
 <script>
@@ -162,8 +166,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const say = (t, warn) => { $('msg').textContent = t; $('msg').className = warn ? 'warn' : ''; };
 // Images are copied into images/ by scripts/update-data.mjs.
 const img = (c) => `<img class="pic" src="images/portraits/${c.id}.png" alt="" width="52" height="52" loading="lazy" onerror="this.style.visibility='hidden'">`;
-const grade = (v) => `<img src="images/grades/${v}.png" alt="${v}" title="${v}" width="20" height="20">`;
-let cards = [], byId = new Map();
+const grade = (v) => `<img src="images/grades/${v}.png" alt="${v}" title="${v}" width="17" height="17">`;
+let cards = [], byId = new Map(), skills = {};
 let slots = Array(CATS.length * PER).fill(null); // each: { card, style }
 let selected = null, query = '';
 const filters = { track: null, dist: null, style: null }; // each: aptitude index or null
@@ -255,6 +259,35 @@ function place(i, card) {
 function swap(a, b) { if (a === b) return; [slots[a], slots[b]] = [slots[b], slots[a]]; commit(); }
 // What's wrong with a filled slot: used aptitudes below A, and teammates with the same running style.
 // What's wrong with a filled slot: used aptitudes below A, and teammates with the same running style.
+// Skills (see "req" in scripts/update-data.mjs): s = style 1-4, d = distance 1-4, t = track 1-2.
+// A skill can activate if any one of its alternatives matches the slot's style, distance and track.
+function skillWorks(req, style, dist, track) {
+  if (!req) return true;
+  const v = { s: style + 1, d: dist - 1, t: track + 1 }; // our indexes -> GameTora's numbers
+  return req.some((alt) => Object.entries(alt).every(([k, n]) => (k.endsWith('!') ? v[k[0]] !== n : v[k] === n)));
+}
+const REQ_NAMES = { s: STYLES, d: DIST.map((p) => p[0]), t: TRACK.map((p) => p[0]) };
+const needText = (req) => req.map((alt) => Object.entries(alt)
+  .map(([k, n]) => (k.endsWith('!') ? 'not ' : '') + REQ_NAMES[k[0]][n - 1]).join(' + ')).join(' or ');
+// A card's unique skill, then its gold skills, each gold one with its evolved (pink) version.
+const cardSkills = (c) => [
+  ...(c.unique || []).map((id) => skills[id]),
+  ...(c.gold || []).map((id, n) => skills[id] && { ...skills[id], evo: skills[(c.evo || [])[n]] || null }),
+].filter(Boolean);
+// ok: works as is. fix: only works once evolved. off: won't work here either way.
+const skillState = (k, style, dist, track) => (skillWorks(k.req, style, dist, track) ? 'ok'
+  : k.evo && skillWorks(k.evo.req, style, dist, track) ? 'fix' : 'off');
+function skillRow(c, { style, dist, track }) {
+  return `<div class="sk">${cardSkills(c).map((k) => {
+    const st = skillState(k, style, dist, track), kind = k.kind === 'gold' ? 'Gold skill' : 'Unique skill';
+    let tip = `${k.name} (${kind})`;
+    if (st === 'fix') tip = `${k.evo.name} (evolved from ${k.name}) - works here once evolved. As is, ${k.name} needs ${needText(k.req)}.`;
+    else if (st === 'off') tip += ` - won't activate here, needs ${needText(k.req)}. Evolves into ${k.evo ? k.evo.name : '-'}.`;
+    else if (k.evo) tip += `. Evolves into ${k.evo.name}.`;
+    const shown = st === 'fix' ? k.evo.name : k.name; // suggest the evolved skill by its own name
+    return `<span class="skill ${k.kind}${st === 'ok' ? '' : ' ' + st}" title="${esc(tip)}">${esc(shown)}</span>`;
+  }).join('')}</div>`;
+}
 function problems(i, dist, track) {
   const s = slots[i];
   const weak = [[track, TRACK], [dist, DIST], [6 + s.style, POS]]
@@ -262,7 +295,10 @@ function problems(i, dist, track) {
     .map(([idx, list]) => [idx === 6 + s.style ? STYLES[s.style] : list.find((p) => p[1] === idx)[0], s.card.apt[idx]]);
   const start = i - (i % PER);
   const mates = slots.slice(start, start + PER).filter((o, k) => o && start + k !== i && o.style === s.style);
-  return { weak, mates };
+  const sk = cardSkills(s.card);
+  const dead = sk.filter((k) => skillState(k, s.style, dist, track) === 'off');
+  const fix = sk.filter((k) => skillState(k, s.style, dist, track) === 'fix');
+  return { weak, mates, dead, fix };
 }
 const tips = ({ weak, mates }) => [
   ...(weak.length ? [`Below A: ${weak.map(([l, g]) => `${l} ${g}`).join(', ')}`] : []),
@@ -275,8 +311,10 @@ function renderIssues() {
   CATS.forEach(([team, dist, track], g) => {
     const idx = [...Array(PER)].map((_, k) => g * PER + k).filter((i) => slots[i]);
     idx.forEach((i) => {
-      const { weak } = problems(i, dist, track), c = slots[i].card;
+      const { weak, dead, fix } = problems(i, dist, track), c = slots[i].card;
       if (weak.length) lines.push(`<b>${team}:</b> ${esc(c.name)} has ${list(weak.map(([l, gr]) => `${gr} in ${l}`))}. Raising ${weak.length > 1 ? 'these aptitudes' : 'this aptitude'} is recommended.`);
+      if (dead.length) lines.push(`<b>${team}:</b> ${esc(c.name)}'s ${list(dead.map((k) => `${esc(k.name)} (needs ${esc(needText(k.req))})`))} won't activate here.`);
+      fix.forEach((k) => lines.push(`<b>${team}:</b> ${esc(c.name)}'s ${esc(k.name)} (needs ${esc(needText(k.req))}) only activates here once evolved into <i>${esc(k.evo.name)}</i>.`));
     });
     STYLES.forEach((style, k) => {
       const same = idx.filter((i) => slots[i].style === k);
@@ -284,6 +322,7 @@ function renderIssues() {
     });
   });
   $('issues').hidden = !lines.length;
+  $('help').hidden = lines.length > 0; // warnings take the explanation's place
   $('issues').innerHTML = lines.length ? `<h2>Check your team</h2><ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>` : '';
 }
 function slotEl(i, [, dist, track]) {
@@ -297,7 +336,7 @@ function slotEl(i, [, dist, track]) {
     const c = s.card;
     div.draggable = true;
     div.innerHTML = `<div class="head">${img(c)}<div class="info" title="${esc(c.name)} ${esc(c.title)}"><div class="name">${esc(c.name)}</div><div class="title">${esc(c.title)}</div></div>
-      <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button></div>${aptGrid(c, { track, dist, style: s.style, dup: pr.mates.length > 0 })}`;
+      <button class="x" type="button" aria-label="Remove ${esc(c.name)}">&times;</button></div>${aptGrid(c, { track, dist, style: s.style, dup: pr.mates.length > 0 })}${skillRow(c, { track, dist, style: s.style })}`;
     div.querySelector('.x').onclick = (e) => { e.stopPropagation(); slots[i] = null; commit(); };
     div.querySelectorAll('.pos').forEach((b) => { b.onclick = () => { slots[i].style = +b.dataset.k; commit(); }; });
   }
@@ -364,8 +403,10 @@ window.addEventListener('hashchange', () => { load(); render(); });
 fetch('data/characters.json')
   .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
   .then((d) => {
-    cards = d.cards.filter((c) => c.release <= today); // Global releases only
+    cards = d.cards.filter((c) => c.release <= today) // Global releases only
+      .sort((a, b) => a.id - b.id); // by game ID: each character's outfits sit together
     byId = new Map(cards.map((c) => [c.id, c]));
+    skills = d.skills || {};
     load(); commit(); // also turns an old-style link into the short form
   })
   .catch(() => say('Character data is missing. Run the "Update character data" workflow on GitHub, then pull the new file.', true));
