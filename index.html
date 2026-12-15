@@ -4,20 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Umamusume Team Trials Planner</title>
+<script>
+// Light/dark: the choice made with the footer button (saved in this browser), otherwise the system setting.
+(function () {
+  let saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 <style>
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --side:340px;
   --bg:#eef5e6;--stripe:#e6f0dc;--card:#fff;--card2:#f7faf3;--ink:#3d3a35;--mute:#7b776f;--line:#dde6d3;--tipline:#c9d6bb;--evo:#c42a78;
   --accent:#5fb31f;--accent-ink:#fff;--accent-soft:#e7f5d9;
   --low:#d64d3a;--lowbg:#fde8e3;--shadow:0 2px 0 rgba(60,90,30,.08),0 4px 14px rgba(60,90,30,.08);
-  --sprint:#f08a2c;--mile:#4fb34a;--medium:#3a9be0;--long:#9a5fd6;--dirt:#b07d4b;
+  --hb:#63c405; /* team headers, sampled from the game */
 }
-@media(prefers-color-scheme:dark){:root{
+:root[data-theme=dark]{
+  color-scheme:dark;
   --bg:#16191f;--stripe:#181c23;--card:#21252d;--card2:#1a1e25;--ink:#e9ecf1;--mute:#9aa3b0;--line:#323844;--tipline:#4a5361;--evo:#ff9fcd;
   --accent:#8cb8ff;--accent-ink:#101826;--accent-soft:#243149;
+  --hb:#3d6cc7;
   --low:#ff8f7a;--lowbg:#4a2620;--shadow:0 2px 10px rgba(0,0,0,.35);
-}}
+}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:15px/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
@@ -30,10 +39,10 @@ img{display:block}
 
 /* ---- Trainee list: fixed down the left edge ---- */
 .side{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);box-shadow:var(--shadow);z-index:2}
-.side-head{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
-.side h2{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.side-head{padding:14px 14px 8px;border-bottom:1px solid var(--line)}
+.side h2{margin:0 0 6px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
 .count{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700}
-.tools{display:grid;gap:8px}
+.tools{display:grid;gap:6px}
 .tools input{width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:999px;background:var(--card2)}
 .tools input:focus{border-color:var(--accent);outline:none}
 .chips{display:grid;grid-template-columns:4.2em repeat(4,minmax(0,1fr));gap:5px;align-items:center}
@@ -42,7 +51,7 @@ img{display:block}
 .chip:hover{border-color:var(--accent);color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 #f-track .chip{grid-column:span 2}
-#list{flex:1;overflow:auto;padding:10px;display:grid;gap:8px;align-content:start}
+#list{flex:1;overflow:auto;padding:8px 10px 10px;display:grid;gap:8px;align-content:start}
 .card{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--accent)}
 .card.sel{border-color:var(--accent);background:var(--accent-soft)}
@@ -62,20 +71,30 @@ h1 span{color:var(--accent)}
 .sub{margin:0;color:var(--mute);font-size:.9rem;max-width:60em}
 .btn{border:none;border-radius:999px;padding:6px 14px;font-size:.85rem;white-space:nowrap;font-weight:700;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:2px solid var(--line)}
 .btn:hover{border-color:var(--low);color:var(--low)}
-#msg{min-height:1.6em;margin:6px 0 8px;font-weight:600;color:var(--accent)}
+#msg{margin:0;line-height:1.4;font-weight:600;color:var(--accent)}
 #msg.warn{color:var(--low)}
+#msg:not(:empty){margin-top:6px} /* takes no room when there's nothing to say */
 #issues{margin:0;padding:10px 14px 10px 16px;border-radius:14px;background:var(--lowbg);border:2px solid var(--low);color:var(--ink)}
 #issues[hidden]{display:none}
 #issues h2{margin:0 0 4px;font-size:.95rem;color:var(--low)}
 #issues ul{margin:0;padding-left:1.1em;display:grid;gap:2px;font-size:.88rem}
 #issues b{color:var(--low)}
+#issues li{position:relative;padding-right:24px}
+#issues .dismiss{position:absolute;right:0;top:1px;width:18px;height:18px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--low);font-size:.95rem;line-height:1;opacity:.65}
+#issues .dismiss:hover{opacity:1;background:rgba(0,0,0,.08)}
+.linkbtn{margin-top:4px;padding:0;border:none;background:none;color:var(--mute);font-size:.8rem;text-decoration:underline}
+.linkbtn:hover{color:var(--ink)}
+.linkbtn[hidden]{display:none}
 
-#teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
+#teams{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
 @media(max-width:1500px){#teams{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}}
-.team{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border-top:6px solid var(--c)}
-.team h2{margin:0;padding:10px 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
-.team h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
-.team h2 small{margin-left:auto;color:var(--mute);font-weight:600;font-size:.8rem}
+.team{background:var(--card);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.team h2{position:relative;isolation:isolate;overflow:hidden;margin:0 0 8px;padding:7px 14px;font-size:1.1rem;font-weight:800;text-align:center;color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.18);background:var(--hb)}
+/* Two see-through bands that cross on the right, like the game's headers; where they overlap it's lighter */
+.team h2::before,.team h2::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:-32px;width:58px;background:rgba(255,255,255,.12)}
+.team h2::before{transform:skewX(-38deg)}
+.team h2::after{right:-36px;transform:skewX(30deg);background:rgba(255,255,255,.05)} /* the band on top: fainter, and a bit further right */
 .slots{padding:0 8px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 
 .slot{position:relative;min-width:0;min-height:227px;display:flex;flex-direction:column;border-radius:14px;background:var(--card2);border:2px solid var(--line);padding:8px;transition:border-color .15s,background .15s}
@@ -122,7 +141,11 @@ h1 span{color:var(--accent)}
 .pos:hover{border-color:var(--accent)}
 
 /* ---- Footer, pinned ---- */
-footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 16px;font-size:.78rem;color:var(--mute);text-align:center;background:var(--card);border-top:1px solid var(--line);z-index:1}
+footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 52px;font-size:.78rem;color:var(--mute);text-align:center;background:var(--card);border-top:1px solid var(--line);z-index:1}
+
+#theme{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid var(--line);background:var(--card2);color:var(--ink)}
+#theme:hover{border-color:var(--accent);color:var(--accent)}
+#theme svg{width:16px;height:16px}
 
 /* ---- Phones and small windows: list on top, then teams ---- */
 @media(max-width:860px){
@@ -155,6 +178,7 @@ footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 16px;font-si
     <div class="intro">
       <p class="sub" id="help">Drag a trainee into a slot, or tap one and then tap a slot. Tap a position to set the running style. Outlined cells are the ones that slot uses. A red slot has an aptitude below A, or shares its running style with a teammate. Your team is saved in the page address, so you can share the link.</p>
       <section id="issues" aria-live="polite" hidden></section>
+      <button id="unhide" class="linkbtn" type="button" hidden></button>
     </div>
   </div>
   <p id="msg" role="status"></p>
@@ -163,6 +187,7 @@ footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 16px;font-si
 <footer>
   Character data from <a href="https://gametora.com/umamusume">GameTora</a>.
   Umamusume: Pretty Derby is &copy; Cygames, Inc. This is an unofficial fan project.
+  <button id="theme" type="button"></button>
 </footer>
 <script>
 // Aptitude order in the data: turf, dirt, sprint, mile, medium, long, front, pace, late, end
@@ -238,10 +263,24 @@ function decode(letter, code) {
     return card ? { card, style } : null;
   });
 }
-function commit() {
+// The team is also kept in this browser, so visiting the plain address brings it back.
+// It's saved only when the team is changed here: just opening someone's link doesn't replace your own team.
+const store = {
+  get(key = 'team') { try { return localStorage.getItem(key); } catch (e) { return null; } },
+  set(code, key = 'team') { try { code ? localStorage.setItem(key, code) : localStorage.removeItem(key); } catch (e) {} },
+};
+// Warnings the user dismissed with ×, stored by their exact text: if anything about the problem changes
+// (trainee, style, grades, skills), the text changes and the warning shows again.
+let dismissed = new Set(JSON.parse(store.get('dismissed') || '[]'));
+let shownIssues = [];
+const saveDismissed = () => store.set(dismissed.size ? JSON.stringify([...dismissed]) : '', 'dismissed');
+function commit(save = true) {
   const code = encode();
   history.replaceState(null, '', code ? '#' + code : location.pathname + location.search);
+  if (save) store.set(code);
   render();
+  // Forget dismissals for warnings that no longer exist (only when the team was changed here, not when a link was opened)
+  if (save && [...dismissed].some((t) => !shownIssues.includes(t))) { dismissed = new Set([...dismissed].filter((t) => shownIssues.includes(t))); saveDismissed(); }
 }
 function load() {
   const h = location.hash.slice(1);
@@ -339,9 +378,14 @@ function renderIssues() {
       if (same.length > 1) lines.push(`<b>${team}:</b> ${list(same.map((i) => esc(slots[i].card.name)))} are ${same.length === 2 ? 'both' : 'all'} ${style}s. Different running styles would give a higher score.`);
     });
   });
-  $('issues').hidden = !lines.length;
-  $('help').hidden = lines.length > 0; // warnings take the explanation's place
-  $('issues').innerHTML = lines.length ? `<h2>Check your team</h2><ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>` : '';
+  shownIssues = lines.map((l) => l.replace(/<[^>]*>/g, '')); // plain text = the key for dismissing
+  const keep = lines.map((l, n) => [l, shownIssues[n]]).filter(([, t]) => !dismissed.has(t)), hiddenCount = lines.length - keep.length;
+  $('issues').hidden = !keep.length;
+  $('help').hidden = keep.length > 0; // warnings take the explanation's place
+  $('issues').innerHTML = keep.length ? `<h2>Check your team</h2><ul>${keep.map(([l, t]) =>
+    `<li>${l}<button class="dismiss" type="button" data-t="${esc(t)}" aria-label="Dismiss this warning">&times;</button></li>`).join('')}</ul>` : '';
+  $('unhide').hidden = !hiddenCount;
+  $('unhide').textContent = `Show ${hiddenCount} dismissed warning${hiddenCount > 1 ? 's' : ''}`;
 }
 function slotEl(i, [, dist, track]) {
   const s = slots[i], div = document.createElement('div');
@@ -375,9 +419,8 @@ function renderTeams() {
   const el = $('teams'); el.innerHTML = '';
   CATS.forEach((cat, g) => {
     const sec = document.createElement('section');
-    const filled = slots.slice(g * PER, g * PER + PER).filter(Boolean).length;
-    sec.className = 'team'; sec.style.setProperty('--c', `var(--${cat[3]})`);
-    sec.innerHTML = `<h2>${cat[0]}<small>${filled}/${PER}</small></h2><div class="slots"></div>`;
+    sec.className = 'team';
+    sec.innerHTML = `<h2>${cat[0]}</h2><div class="slots"></div>`;
     for (let k = 0; k < PER; k++) sec.lastChild.appendChild(slotEl(g * PER + k, cat));
     el.appendChild(sec);
   });
@@ -414,8 +457,33 @@ ROWS.forEach(([id, , key]) => $(id).addEventListener('click', (e) => {
   filters[key] = filters[key] === +b.dataset.i ? null : +b.dataset.i; renderChips(); renderList();
 }));
 renderChips();
+$('issues').addEventListener('click', (e) => {
+  const b = e.target.closest('.dismiss'); if (!b) return;
+  dismissed.add(b.dataset.t); saveDismissed(); renderIssues();
+});
+$('unhide').addEventListener('click', () => { dismissed.clear(); saveDismissed(); renderIssues(); });
 $('clear').addEventListener('click', () => { slots = slots.map(() => null); select(null); commit(); });
 window.addEventListener('hashchange', () => { load(); render(); });
+
+// Light/dark button in the footer. Once clicked, the choice is remembered; until then the system setting is followed.
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
+function showTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark', label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  $('theme').innerHTML = dark ? SUN : MOON;
+  $('theme').setAttribute('aria-label', label);
+}
+$('theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+  showTheme();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  let saved = null; try { saved = localStorage.getItem('theme'); } catch (err) {}
+  if (!saved) { document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'; showTheme(); }
+});
+showTheme();
 
 // Tooltips: any element with data-tip. data-tip-cut = only when its text is cut off with "…".
 const tipEl = document.createElement('div');
@@ -426,27 +494,28 @@ function showTip(el) {
   clearTimeout(tipTimer);
   if (el.hasAttribute('data-tip-cut') && ![...el.children].some((c) => c.scrollWidth > c.clientWidth)) { hideTip(); return; }
   tipFor = el; tipEl.innerHTML = el.dataset.tip; tipEl.classList.add('on'); // data-tip is HTML we build ourselves
+  tipEl.style.left = tipEl.style.top = '0px'; // measure it away from the screen edge, or it squeezes to fit there and lands in the wrong spot
   const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
   const x = Math.max(6, Math.min(r.left + r.width / 2 - t.width / 2, innerWidth - t.width - 6));
-  const y = r.top - t.height - 6 < 6 ? r.bottom + 6 : r.top - t.height - 6; // above, or below if no room
+  // Right against the element (1px overlap), so the mouse goes straight from it onto the tooltip.
+  const y = r.top - t.height + 1 < 6 ? r.bottom - 1 : r.top - t.height + 1; // above, or below if no room
   tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
 }
-// Leaving the element gives a moment to move onto the tooltip; it stays open while the mouse is on it.
-// While one is open, passing over another chip (e.g. the unique skill on the way up) waits a moment before switching.
-const later = (fn) => { clearTimeout(tipTimer); tipTimer = setTimeout(fn, 250); };
+// Hover: opens once the mouse rests on an element for a moment (no flashing when sweeping across),
+// switches at once while a tooltip is open, and closes as soon as the mouse is on neither the element nor the tooltip.
 const tipTarget = (e) => {
   if (tipEl.contains(e.target)) { clearTimeout(tipTimer); return; } // on the tooltip itself: keep it (and let links work)
   const el = e.target.closest && e.target.closest('[data-tip]');
-  const now = e.type !== 'mouseover' || !tipFor; // clicks, keyboard and a first hover act at once
-  if (!el || !el.isConnected) (e.type === 'click' ? hideTip() : tipFor && later(hideTip)); // (a click may have just redrawn the slot)
-  else if (el === tipFor) clearTimeout(tipTimer);
-  else if (now) showTip(el);
-  else later(() => showTip(el));
+  if (!el || !el.isConnected) { hideTip(); return; } // (a click may have just redrawn the slot)
+  if (el === tipFor) return;
+  if (e.type !== 'mouseover' || tipFor) showTip(el); // clicks/taps, keyboard, or already open: at once
+  else { clearTimeout(tipTimer); tipTimer = setTimeout(() => showTip(el), 150); }
 };
 document.addEventListener('mouseover', tipTarget);
 document.addEventListener('focusin', tipTarget);
 document.addEventListener('click', tipTarget); // phones: tap a chip to see its tooltip, tap elsewhere to close
 document.addEventListener('scroll', hideTip, true);
+document.documentElement.addEventListener('mouseleave', hideTip); // mouse left the window
 
 fetch('data/characters.json')
   .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
@@ -455,7 +524,8 @@ fetch('data/characters.json')
       .sort((a, b) => a.id - b.id); // by game ID: each character's outfits sit together
     byId = new Map(cards.map((c) => [c.id, c]));
     skills = Object.fromEntries(Object.entries(d.skills || {}).map(([id, k]) => [id, { ...k, id }]));
-    load(); commit(); // also turns an old-style link into the short form
+    if (!location.hash.slice(1) && store.get()) history.replaceState(null, '', '#' + store.get()); // no link: the saved team
+    load(); commit(false); // also turns an old-style link into the short form
   })
   .catch(() => say('Character data is missing. Run the "Update character data" workflow on GitHub, then pull the new file.', true));
 </script>
