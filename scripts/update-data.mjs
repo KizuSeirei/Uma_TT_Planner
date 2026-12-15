@@ -1,6 +1,8 @@
-// Downloads GameTora's character-cards file and saves a trimmed copy to data/characters.json
+// Downloads GameTora's character-cards file and saves a trimmed copy to data/characters.json.
+// Also copies the images the page needs into images/, fetching only ones not already there.
 // Run with Node 18+:  node scripts/update-data.mjs
 import { writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 
 const BASE = 'https://gametora.com';
 // Put your repository address here so GameTora can see who is fetching.
@@ -45,3 +47,28 @@ const cards = raw
 await mkdir('data', { recursive: true });
 await writeFile('data/characters.json', JSON.stringify({ cards }, null, 1) + '\n');
 console.log(`Saved ${cards.length} cards`);
+
+// Images: the 8 grade icons (G to S) once, and a 128px portrait for each card the first time it appears.
+// Files already in images/ are skipped, so a normal week makes no image requests at all.
+const GRADES = 'GFEDCBAS';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let fetched = 0, failed = 0;
+async function copy(url, file) {
+  if (existsSync(file)) return;
+  try {
+    await writeFile(file, Buffer.from(await (await get(url)).arrayBuffer()));
+    fetched++;
+  } catch (e) {
+    failed++; console.warn('Skipped', url, '-', e.message); // e.g. a brand-new card with no picture yet; retried next run
+  }
+  await wait(300); // go gently on GameTora's server
+}
+await mkdir('images/grades', { recursive: true });
+await mkdir('images/portraits', { recursive: true });
+for (let i = 0; i < GRADES.length; i++) {
+  await copy(`https://media.gametora.com/umamusume/ui/rank/simple/${String(i * 2).padStart(2, '0')}.png`, `images/grades/${GRADES[i]}.png`);
+}
+for (const c of cards) {
+  await copy(`${BASE}/images/umamusume/characters/thumb/chara_stand_${c.char}_${c.id}.png`, `images/portraits/${c.id}.png`);
+}
+console.log(`Images: ${fetched} downloaded, ${failed} failed`);
