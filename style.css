@@ -78,7 +78,7 @@ main{margin-left:var(--side);padding:16px 22px 70px}
 .intro{flex:1;min-width:0}
 .snap{display:flex;align-items:center;gap:6px}
 .snap svg{width:18px;height:18px;flex:none}
-.sub{margin:0;color:var(--mute);font-size:.9rem;max-width:60em}
+.sub{margin:0;color:var(--mute);font-size:.9rem}
 #issues{margin:0;padding:10px 14px 10px 16px;border-radius:14px;background:var(--lowbg);border:2px solid var(--low);color:var(--ink)}
 #issues h2{margin:0 0 4px;font-size:.95rem;color:var(--low)}
 #issues ul{margin:0;padding-left:1.1em;display:grid;gap:2px;font-size:.88rem}
@@ -94,13 +94,13 @@ main{margin-left:var(--side);padding:16px 22px 70px}
 #teams{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
 @media(max-width:1500px){#teams{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}}
 .team{background:var(--card);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
-.team h2{position:relative;isolation:isolate;overflow:hidden;margin:0 0 8px;padding:7px 14px;font-size:1.1rem;font-weight:800;text-align:center;color:#fff;
+.team h2{position:relative;isolation:isolate;overflow:hidden;margin:0 0 6px;padding:5px 14px;font-size:1rem;font-weight:800;text-align:center;color:#fff;
   text-shadow:0 1px 1px rgba(0,0,0,.18);background:var(--hb)}
 /* Two see-through bands that cross on the right, like the game's headers; where they overlap it's lighter */
 .team h2::before,.team h2::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:-32px;width:58px;background:rgba(255,255,255,.12)}
 .team h2::before{transform:skewX(-38deg)}
 .team h2::after{right:-36px;transform:skewX(30deg);background:rgba(255,255,255,.05)} /* the band on top: fainter, and a bit further right */
-.slots{padding:0 8px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.slots{padding:0 6px 6px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 
 /* ---- Slots (empty and filled are the same height, so nothing jumps) ---- */
 .slot{position:relative;min-width:0;min-height:227px;display:flex;flex-direction:column;border-radius:16px;background:var(--card2);border:2px solid var(--line);padding:8px;transition:border-color .15s,background .15s}
