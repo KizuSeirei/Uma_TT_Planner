@@ -40,6 +40,6 @@ Then visit http://localhost:8000. The data updater is `scripts/update-data.mjs` 
 ## Credits
 
 - Character data from [GameTora](https://gametora.com/umamusume).
-- *Umamusume: Pretty Derby* and all related characters and images are © Cygames, Inc. This is an unofficial fan project and isn't affiliated with Cygames.
+- *Umamusume: Pretty Derby* and all related characters and images are © Cygames, Inc. This is an unofficial fan project and isn't affiliated with or endorsed by Cygames.
 - Privacy: no cookies and no accounts; the team is saved only in your browser. Anonymous visitor counts come from Cloudflare Web Analytics, which is cookieless. Details in the [privacy policy](https://kizuseirei.github.io/Uma_TT_Planner/privacy.html).
 - Made by [KizuSeirei](https://github.com/KizuSeirei). The code is under the [MIT License](LICENSE); the game's characters and images are not.

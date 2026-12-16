@@ -10,6 +10,9 @@ Versions are `major.minor.patch`: **minor** for new features, **patch** for fixe
 - Privacy policy, linked as "Privacy" in the footer.
 - Anonymous visitor statistics with Cloudflare Web Analytics. They use no cookies and need no cookie banner.
 
+### Changed
+- Clearer disclaimer: the planner isn't affiliated with or endorsed by Cygames.
+
 ## 1.1.0 – 2026-12-15
 
 ### Added
