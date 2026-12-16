@@ -168,6 +168,17 @@ footer{position:fixed;left:var(--side);right:0;bottom:0;padding:8px 52px;font-si
 .shot #teams{margin-top:0}
 .shot-foot{margin-top:10px;text-align:center;color:var(--mute);font-size:.8rem}
 
+/* ---- Privacy page (privacy.html): one readable column, no trainee list beside it ---- */
+.doc-page footer{left:0}
+.doc{max-width:46em;margin:0 auto;padding:20px 18px 90px}
+.back{margin:0 0 10px;font-weight:600}
+.doc-card{background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:22px 28px 26px;line-height:1.55}
+.doc-card h1{font-size:1.6rem;margin-bottom:2px}
+.doc-card h2{font-size:1.05rem;margin:22px 0 4px}
+.doc-card p{margin:6px 0}
+.doc-card ul{margin:6px 0;padding-left:1.3em}
+.updated{color:var(--mute);font-size:.85rem}
+
 /* ---- Phones and small windows: list on top, then teams ---- */
 @media(max-width:860px){
   .side{position:static;width:auto;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
